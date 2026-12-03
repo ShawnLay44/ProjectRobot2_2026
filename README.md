@@ -1,1 +1,112 @@
 # ProjectRobot2_2026
+
+Software prototype for the Tiny:bit Pro face-recognition project.
+
+The project has three functional parts:
+
+1. Display a number on the micro:bit LED matrix.
+2. Receive a face-recognition result from the K210 camera module.
+3. Produce a keyed SHA-256 digest for a recognised face record.
+
+The micro:bit program receives K210 packets over UART pins P1/P2 at
+115200 baud. The desktop tools can be tested without any hardware.
+
+## Recommended editors
+
+- Use Mu Editor in `BBC micro:bit` mode to edit and flash the code in
+  `microbit/main.py`.
+- Use VS Code or another Python editor for the files in `host/` and
+  `tests/`.
+
+## Desktop test without hardware
+
+From this directory:
+
+```powershell
+python -m unittest discover -s tests -v
+python -m host.simulate
+```
+
+Set a private demonstration secret before running the simulator:
+
+```powershell
+$env:FACE_HASH_SECRET = "replace-with-a-private-course-secret"
+python -m host.simulate
+```
+
+If `FACE_HASH_SECRET` is not set, the simulator uses a clearly marked
+development-only key. Do not use that key for real biometric data.
+
+## K210 packet format
+
+The official Yahboom K210 extension expects packets such as:
+
+```text
+$08Y00#
+$08Y01#
+$08N#
+```
+
+- `$` starts a packet and `#` ends it.
+- `08` identifies face recognition.
+- `Y` means a registered face was recognised.
+- `N` means no registered face matched.
+- `00`, `01`, and `02` are two-digit face IDs.
+- A malformed packet is mapped to `-2`.
+
+The default mapping is:
+
+| K210 face ID | micro:bit LED |
+| --- | --- |
+| 0 | 1 |
+| 1 | 2 |
+| 2 | 3 |
+| any other ID | `?` |
+
+## Flash the micro:bit program
+
+1. Connect the micro:bit directly with a micro-USB data cable.
+2. Open Mu Editor and select `BBC micro:bit` mode.
+3. Load `microbit/main.py`.
+4. Click `Check`, then `Flash`.
+5. Reconnect the micro:bit to the car.
+6. Make sure the K210 TF card has the face-recognition program selected
+   as `main` and the camera displays its live view.
+
+This version only handles LED output and K210 communication, so the
+Tiny:bit MicroPython motor library is not required. If motor-control
+code is added later, install the Tiny:bit MicroPython library first.
+Flashing a MakeCode `.hex` file can replace the MicroPython environment,
+so do not mix MakeCode and MicroPython firmware during the demonstration.
+
+## Run the desktop serial monitor
+
+Install the optional dependency:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Run the monitor using the micro:bit USB serial port:
+
+```powershell
+$env:FACE_HASH_SECRET = "replace-with-a-private-course-secret"
+python -m host.serial_monitor --port COM3
+```
+
+Replace `COM3` with the port shown in Windows Device Manager.
+
+## Hardware verification checklist
+
+- Confirm whether the car uses a V1 or V2 micro:bit carrier board.
+- Confirm K210 UART TX/RX are connected to micro:bit P2/P1 respectively.
+- Confirm both sides use 115200 baud.
+- Register three faces by pressing K1 for each new face.
+- Show IDs 0, 1, and 2 to verify the LED mapping.
+- Disconnect the K210 before testing malformed packets in the simulator.
+- Verify that the digest changes when the secret key changes.
+
+The serial pin mapping and packet structure come from the official
+Yahboom `K210-Module` MakeCode extension. The hardware must still be
+tested on the actual car because carrier-board versions may differ.
+

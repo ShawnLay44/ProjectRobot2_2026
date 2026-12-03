@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.log
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.mov
+!docs/evidence/**
+

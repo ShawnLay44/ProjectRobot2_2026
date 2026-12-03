@@ -1,0 +1,2 @@
+# Optional: only required for host/serial_monitor.py
+pyserial>=3.5,<4
