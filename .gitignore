@@ -9,5 +9,5 @@ venv/
 *.jpeg
 *.mp4
 *.mov
+~$*
 !docs/evidence/**
-
