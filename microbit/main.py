@@ -56,6 +56,23 @@ def number_for_face(face_id):
     return FACE_TO_NUMBER.get(face_id, "?")
 
 
+def use_k210_uart():
+    """Route the shared UART hardware to the K210 serial pins."""
+    uart.init(
+        baudrate=UART_BAUDRATE,
+        bits=8,
+        parity=None,
+        stop=1,
+        tx=pin1,
+        rx=pin2,
+    )
+
+
+def use_usb_console():
+    """Route the shared UART hardware back to the USB console."""
+    uart.init(baudrate=UART_BAUDRATE)
+
+
 def extract_frames(rx_buffer):
     """Extract complete frames and return them with the remaining buffer."""
     frames = []
@@ -84,24 +101,22 @@ def handle_face(face_id):
         event = ("invalid", face_id)
 
     if event != last_event:
-        # The PC serial monitor reads this line from the micro:bit REPL.
+        # The micro:bit shares one UART between external pins and the USB
+        # console. Restore the console briefly so the PC can read the event.
+        use_usb_console()
+        sleep(200)
         print("FACE,{}".format(face_id))
+        sleep(300)
+        use_k210_uart()
         last_event = event
 
-
-uart.init(
-    baudrate=UART_BAUDRATE,
-    bits=8,
-    parity=None,
-    stop=1,
-    tx=pin1,
-    rx=pin2,
-)
 
 rx_buffer = ""
 last_event = None
 display.show(Image.HAPPY)
 print("SYSTEM,READY")
+sleep(4000)
+use_k210_uart()
 
 while True:
     incoming = uart.read()

@@ -11,6 +11,11 @@ The project has three functional parts:
 The micro:bit program receives K210 packets over UART pins P1/P2 at
 115200 baud. The desktop tools can be tested without any hardware.
 
+On the micro:bit, the external P1/P2 UART and the USB Python console share
+the same hardware. The firmware briefly switches back to USB to emit
+`SYSTEM,READY` and `FACE,<id>` events, then returns to P1/P2 for K210 data.
+Start the serial monitor before pressing the micro:bit reset button.
+
 ## Recommended editors
 
 - Use Mu Editor in `BBC micro:bit` mode to edit and flash the code in
