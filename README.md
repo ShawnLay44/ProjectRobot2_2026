@@ -99,6 +99,15 @@ The monitor automatically finds the micro:bit USB serial port. If more
 than one serial device is connected, select the port explicitly with
 `--port COM9`.
 
+If no parsed face events appear, inspect the raw serial output:
+
+```powershell
+python -m host.serial_probe
+```
+
+The micro:bit program prints `SYSTEM,READY` after startup and
+`FACE,<id>` when the recognition state changes.
+
 ## Hardware verification checklist
 
 - Confirm whether the car uses a V1 or V2 micro:bit carrier board.
