@@ -61,6 +61,7 @@ The default mapping is:
 | 0 | 1 |
 | 1 | 2 |
 | 2 | 3 |
+| -1 | `?` |
 | any other ID | `?` |
 
 ## Flash the micro:bit program
@@ -91,10 +92,12 @@ Run the monitor using the micro:bit USB serial port:
 
 ```powershell
 $env:FACE_HASH_SECRET = "replace-with-a-private-course-secret"
-python -m host.serial_monitor --port COM3
+python -m host.serial_monitor
 ```
 
-Replace `COM3` with the port shown in Windows Device Manager.
+The monitor automatically finds the micro:bit USB serial port. If more
+than one serial device is connected, select the port explicitly with
+`--port COM9`.
 
 ## Hardware verification checklist
 

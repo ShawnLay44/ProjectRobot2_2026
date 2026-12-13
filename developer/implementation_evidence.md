@@ -7,9 +7,9 @@
 | Project | Project Robot2: Using Agile with micro:bit Robot - Face Recognition |
 | Repository owner | ShawnLay44 |
 | Branch | `developer` |
-| Evidence date | 3 December 2026 |
+| Evidence date | 13 December 2026 |
 | Software status | Desktop pipeline implemented and tested |
-| Hardware status | Pending physical Tiny:bit Pro verification |
+| Hardware status | Partially observed: K210 camera active and unknown face displays `?`; full three-face verification pending |
 
 This document records software that has actually been implemented and
 tested. Hardware-dependent acceptance criteria remain open until the
@@ -66,6 +66,7 @@ recognition model itself.
 | `tests/test_k210_protocol.py` | Test valid, unknown, malformed and buffered K210 packets | Passing |
 | `tests/test_privacy.py` | Test deterministic hashing, key sensitivity and input validation | Passing |
 | `tests/test_face_session.py` | Test face-to-number mapping and unknown or invalid handling | Passing |
+| `tests/test_serial_monitor.py` | Test automatic micro:bit USB serial-port discovery | Passing |
 
 ## K210 Serial Protocol
 
@@ -119,11 +120,11 @@ FACE_TO_NUMBER = {
 | 1 | 2 | Second enrolled person or approved test record |
 | 2 | 3 | Third enrolled person or approved test record |
 | Other recognised ID | `?` | Unmapped face |
-| `-1` | Unknown image | No registered face matched |
+| `-1` | `?` | No registered face matched |
 | `-2` | No LED change | Malformed packet or invalid data |
 
-The micro:bit uses red-not-allowed imagery for an unknown result. The
-desktop monitor uses `?` for an unknown face and `!` for invalid data.
+The micro:bit and desktop monitor use `?` for an unknown face. The
+desktop monitor uses `!` for invalid data.
 
 ## Data Protection Implementation
 
@@ -169,7 +170,7 @@ python -B -m unittest discover -s tests -v
 ### Observed Result
 
 ```text
-Ran 12 tests in 0.001s
+Ran 14 tests in 0.001s
 OK
 ```
 
@@ -191,6 +192,7 @@ OK
 | Key sensitivity | Same face with two secrets | Different digests | Pass |
 | Input validation | Empty secret and invalid face ID | Appropriate exception | Pass |
 | End-to-end session mapping | Face IDs 0, 1 and 2 | Displays 1, 2 and 3 | Pass |
+| micro:bit auto-detection | Matching and non-matching USB VID/PID devices | Finds the micro:bit port and ignores other devices | Pass |
 
 ## Desktop Simulation Evidence
 

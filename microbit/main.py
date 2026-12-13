@@ -77,7 +77,7 @@ def handle_face(face_id):
         display.show(number_for_face(face_id))
         event = ("recognised", face_id)
     elif face_id == FACE_UNKNOWN:
-        display.show(Image.NO)
+        display.show("?")
         event = ("unknown", face_id)
     else:
         # Do not let one malformed packet hide a valid face result.

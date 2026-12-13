@@ -35,7 +35,7 @@ linked evidence has been verified.
 | K210 packet `$08Y00#` | Automated protocol test | Pass |
 | K210 packet `$08Y01#` | Automated protocol test | Pass |
 | K210 packet `$08Y02#` | Automated protocol test | Pass |
-| Unknown face | Automated parser and session test | Pass |
+| Unknown face | Automated tests pass; hardware displays `?` | Observed |
 | Malformed packet | Automated parser and session test | Pass |
 | Face 0 displays 1 | Automated mapping test | Pass in software |
 | Face 1 displays 2 | Automated mapping test | Pass in software |
@@ -51,7 +51,7 @@ linked evidence has been verified.
 Current saved evidence:
 
 ```text
-Ran 12 tests in 0.001s
+Ran 14 tests in 0.001s
 OK
 ```
 

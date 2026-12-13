@@ -114,7 +114,7 @@ template.
 | Face-to-number mapping | Pass |
 | Unknown and malformed input | Pass |
 | Keyed hashing | Pass |
-| Total automated tests | 12 pass |
+| Total automated tests | 14 pass |
 | Physical three-face test | Add final result |
 
 **Speaker point**

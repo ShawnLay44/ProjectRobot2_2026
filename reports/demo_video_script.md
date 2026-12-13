@@ -103,14 +103,14 @@ the project output.
 
 **Visual**
 
-Show an unknown face and a safe invalid or no-result state. Briefly
-demonstrate that a restart does not require a source-code change.
+Show an unknown face and the question mark on the micro:bit LED matrix.
+Briefly demonstrate that a restart does not require a source-code change.
 
 **Narration**
 
-Malformed or unrelated packets are rejected safely. An unknown face does
-not create a digest. After the camera is restarted, the system returns to
-the same configured operating state.
+An unregistered face shows a question mark and does not create a digest.
+Malformed or unrelated packets are rejected safely. After the camera is
+restarted, the system returns to the same configured operating state.
 
 ## 4:15-4:40 Testing and Agile Process
 
