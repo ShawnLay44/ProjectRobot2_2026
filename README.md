@@ -116,6 +116,9 @@ The micro:bit program prints `SYSTEM,READY` after startup and
 ## Hardware verification checklist
 
 - Confirm whether the car uses a V1 or V2 micro:bit carrier board.
+- Set the bottom slide switch to the `TXD1` side, not `MIC`.
+  `TXD1` connects serial TX to P1; `MIC` selects the sound sensor
+  that shares P1.
 - Confirm K210 UART TX/RX are connected to micro:bit P2/P1 respectively.
 - Confirm both sides use 115200 baud.
 - Register three faces by pressing K1 for each new face.

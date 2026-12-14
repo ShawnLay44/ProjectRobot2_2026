@@ -227,6 +227,7 @@ physical robot:
 
 | Verification | Required evidence | Status |
 | --- | --- | --- |
+| Confirm bottom switch is set to TXD1 rather than MIC | Photograph of the switch position | Pending |
 | Confirm carrier-board version | Labeled photograph of V1 or V2 board | To Do |
 | Confirm P1/P2 UART wiring | Photograph and packet capture | To Do |
 | Verify 115200 baud communication | Received `$08Yxx#` packet | To Do |
