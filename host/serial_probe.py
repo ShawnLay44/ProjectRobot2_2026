@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import time
 
 from host.serial_monitor import find_microbit_port
 
@@ -36,28 +37,39 @@ def main() -> None:
             "pyserial is required: python -m pip install -r requirements.txt"
         ) from exc
 
-    port = args.port or find_microbit_port(list_ports)
-    if not port:
-        raise SystemExit(
-            "No micro:bit serial port found. Check the USB data cable."
-        )
-
-    print("Raw serial monitor on {} at {} baud".format(port, args.baud))
     print("Press Ctrl+C to stop.")
 
     try:
-        with serial.Serial(port, args.baud, timeout=1) as connection:
-            while True:
-                raw_line = connection.readline()
-                if not raw_line:
-                    continue
-                line = raw_line.decode("utf-8", errors="replace").rstrip()
-                print("RX: {!r}".format(line), flush=True)
-    except serial.SerialException as exc:
-        raise SystemExit(
-            "Could not open {}. Close Mu Editor or another serial monitor."
-            .format(port)
-        ) from exc
+        while True:
+            port = args.port or find_microbit_port(list_ports)
+            if not port:
+                print("Waiting for a micro:bit USB serial port...", flush=True)
+                time.sleep(1)
+                continue
+
+            try:
+                with serial.Serial(port, args.baud, timeout=1) as connection:
+                    print(
+                        "Raw serial monitor on {} at {} baud".format(
+                            port, args.baud
+                        ),
+                        flush=True,
+                    )
+                    while True:
+                        raw_line = connection.readline()
+                        if not raw_line:
+                            continue
+                        line = raw_line.decode(
+                            "utf-8", errors="replace"
+                        ).rstrip()
+                        print("RX: {!r}".format(line), flush=True)
+            except serial.SerialException as exc:
+                print(
+                    "Serial connection interrupted: {}".format(exc),
+                    flush=True,
+                )
+                print("Waiting for the micro:bit to reconnect...", flush=True)
+                time.sleep(0.5)
     except KeyboardInterrupt:
         print("\nRaw serial monitor stopped.")
 
