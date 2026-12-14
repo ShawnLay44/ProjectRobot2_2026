@@ -113,6 +113,24 @@ python -m host.serial_probe
 The micro:bit program prints `SYSTEM,READY` after startup and
 `FACE,<id>` when the recognition state changes.
 
+## Terminal-enabled version of the supplied Task 2 code
+
+`microbit/microbit_k210_terminal.py` preserves the original supplied
+display behaviour and adds Python-terminal reporting for mapped faces.
+Flash this file instead of the original `microbit_k210.py` when terminal
+output is required. The original archive is not modified.
+
+Start the monitor first:
+
+```powershell
+$env:FACE_HASH_SECRET = "replace-with-a-private-course-secret"
+python -m host.serial_monitor
+```
+
+When Face 0 or Face 1 is recognised, the LED still shows `1` or `2` for
+two seconds, and the monitor prints the face ID, display value and digest.
+An unknown face still shows `?` and does not create a digest.
+
 ## Hardware verification checklist
 
 - Confirm whether the car uses a V1 or V2 micro:bit carrier board.
