@@ -51,11 +51,6 @@ def face_id_from_packet(packet):
     return int(face_id_text)
 
 
-def number_for_face(face_id):
-    """Return the LED value for a recognised face."""
-    return FACE_TO_NUMBER.get(face_id, "?")
-
-
 def use_k210_uart():
     """Route the shared UART hardware to the K210 serial pins."""
     uart.init(
@@ -91,14 +86,21 @@ def handle_face(face_id):
     global last_event
 
     if face_id >= 0:
-        display.show(number_for_face(face_id))
+        number = FACE_TO_NUMBER.get(face_id)
+        if number is None:
+            display.show("?")
+            last_event = ("unmapped", face_id)
+            return
+        display.show(number)
         event = ("recognised", face_id)
     elif face_id == FACE_UNKNOWN:
         display.show("?")
-        event = ("unknown", face_id)
+        last_event = ("unknown", face_id)
+        return
     else:
         # Do not let one malformed packet hide a valid face result.
-        event = ("invalid", face_id)
+        last_event = ("invalid", face_id)
+        return
 
     if event != last_event:
         # The micro:bit shares one UART between external pins and the USB
