@@ -5,19 +5,20 @@
 | Field | Value |
 | --- | --- |
 | Project | Project Robot2: Using Agile with micro:bit Robot - Face Recognition |
-| Repository owner | ShawnLay44 |
-| Product Owner | To be confirmed |
-| Scrum Master | To be confirmed |
-| Development team | Project member 1 and Project member 2 |
+| Repository owner | WuLei (GitHub: ShawnLay44) |
+| Product Owner | WuLei |
+| Scrum Master | WuLei |
+| Development team | WuLei (single-student completion) |
 | Release target | 19 December 2026 |
-| Backlog status date | 3 December 2026 |
+| Backlog status date | 15 December 2026 |
 
 ## Product Vision
 
-Build a small vision-enabled robot that recognises up to three enrolled
-faces, displays the configured number associated with a recognised face
-on the micro:bit LED matrix, and demonstrates protection of the resulting
-face record through a keyed SHA-256 digest.
+Build a small vision-enabled robot that recognises enrolled faces, displays
+the configured number associated with a recognised face on the micro:bit
+LED matrix, and demonstrates two complementary data-protection views:
+feature hashing on the K210 and keyed HMAC-SHA-256 event records in the
+desktop prototype.
 
 The project must provide a clear software demonstration even when the
 Tiny:bit Pro hardware is temporarily unavailable. Final acceptance
@@ -32,7 +33,8 @@ demonstration video.
 - Verify the pre-assembled Tiny:bit Pro hardware platform.
 - Configure the K210 face-recognition program and micro:bit firmware.
 - Display configured numeric values on the micro:bit LED matrix.
-- Register three faces and map their K210 IDs to visible numbers.
+- Register the two supported faces; both the supplied K210 firmware and the
+  final Task 2 micro:bit code operate on enrolment slots 0 and 1.
 - Produce a keyed SHA-256 digest for each recognised face record.
 - Handle unknown faces and malformed serial packets safely.
 - Test the complete recognition and display workflow.
@@ -43,7 +45,8 @@ demonstration video.
 ### Out of Scope
 
 - Commercial deployment or production biometric enrolment.
-- Recognition of more than three faces.
+- Recognition of more than the two enrolments supported by the supplied
+  firmware.
 - Storage of raw face photographs.
 - Autonomous driving, navigation or obstacle avoidance unless required
   by the final course brief.
@@ -57,10 +60,10 @@ demonstration video.
   micro:bit over UART.
 - The UART uses 115200 baud with K210 TX connected to micro:bit P2 and
   K210 RX connected to micro:bit P1.
-- Face IDs 0, 1 and 2 map to the displayed numbers 1, 2 and 3.
-- The project team has permission to use one shared hardware platform.
-- Each student may maintain an individual repository, as confirmed by
-  the course instructor.
+- The final Task 2 micro:bit code maps the two supplied K210 enrolment slots
+  explicitly as `0 -> 1` and `1 -> 2`; every other result displays `?`.
+- The project is completed independently by WuLei, with one Tiny:bit Pro
+  hardware platform and an individual GitHub repository.
 
 ## Status Legend
 
@@ -81,28 +84,28 @@ demonstration video.
 
 | ID | Epic | User story | Priority | Points | Sprint | Status |
 | --- | --- | --- | --- | ---: | --- | --- |
-| US-01 | Hardware readiness | As a developer, I want to verify the car, board version and connections so that I can run the software reliably. | Must | 5 | 2 | To Do |
-| US-02 | Hardware readiness | As a developer, I want to confirm that the K210 camera and micro:bit communicate correctly so that face results reach the display. | Must | 5 | 2 | To Do |
-| US-03 | Number display | As a user, I want the micro:bit to display the number associated with a recognised face so that the result is visible. | Must | 3 | 1 | In Progress |
-| US-04 | Number display | As a user, I want a clear unknown or invalid result so that the robot does not show a false identity. | Must | 2 | 1 | In Progress |
-| US-05 | Face recognition | As a user, I want the K210 to recognise a previously enrolled face so that the system can identify it. | Must | 5 | 2 | To Do |
-| US-06 | Face recognition | As a user, I want to enrol up to three faces with the K1 button so that the project can demonstrate multiple identities. | Must | 5 | 2 | To Do |
-| US-07 | Face recognition | As a user, I want face IDs 0, 1 and 2 mapped to numbers 1, 2 and 3 so that each face has a distinct result. | Must | 3 | 1 | In Progress |
-| US-08 | Data protection | As a privacy-conscious user, I want recognised face records converted to keyed SHA-256 digests so that raw identity data is not displayed in the log. | Must | 5 | 1 | In Progress |
-| US-09 | Data protection | As a developer, I want the hashing secret kept outside GitHub so that another person cannot reproduce the digest without the key. | Must | 2 | 1 | In Progress |
-| US-10 | Data protection | As a system user, I want unknown and malformed records excluded from hashing so that only valid recognised faces create protected records. | Must | 2 | 1 | In Progress |
-| US-11 | Integration | As a user, I want the complete face-to-number-to-hash workflow to run continuously so that the demonstration is reliable. | Must | 8 | 2 | To Do |
-| US-12 | Quality | As a developer, I want automated and hardware test evidence so that the project claims are supported and repeatable. | Should | 5 | 2 | In Progress |
-| US-13 | Agile delivery | As a team member, I want a maintained backlog, sprint plan, task board and burndown chart so that the Agile process is visible. | Must | 5 | 1 | In Progress |
-| US-14 | Agile delivery | As a team member, I want meaningful commits in the required role branches so that all contribution evidence is available. | Must | 3 | 1 | In Progress |
-| US-15 | Technical documentation | As an assessor, I want a Technical Report containing the Agile process, implementation, source and Git evidence so that the project can be evaluated. | Must | 8 | 3 | To Do |
-| US-16 | Socio-technical analysis | As an assessor, I want a Socio-Technical Analysis Report covering privacy, data protection, IP, stakeholders and design so that the social impact is clear. | Must | 8 | 3 | To Do |
-| US-17 | Career development | As a student, I want a Career Development Plan linked to the IoT industry and an online portfolio so that my professional direction is evidenced. | Must | 8 | 3 | To Do |
-| US-18 | Presentation | As an assessor, I want a concise presentation that explains the design and demonstrates the running system. | Must | 5 | 3 | To Do |
-| US-19 | Demonstration | As an assessor, I want a five-minute Bilibili video showing setup, physical interaction, LED output and Python output so that the project can be verified. | Must | 8 | 3 | To Do |
-| US-20 | Release | As a team member, I want all deliverables checked and submitted together so that the project is complete and consistent. | Must | 5 | 3 | To Do |
+| US-01 | Hardware readiness | As a developer, I want to verify the car, board version and connections so that I can run the software reliably. | Must | 5 | 2 | Done |
+| US-02 | Hardware readiness | As a developer, I want to confirm that the K210 camera and micro:bit communicate correctly so that face results reach the display. | Must | 5 | 2 | Done |
+| US-03 | Number display | As a user, I want the micro:bit to display the number associated with a recognised face so that the result is visible. | Must | 3 | 1 | Done |
+| US-04 | Number display | As a user, I want a clear unknown or invalid result so that the robot does not show a false identity. | Must | 2 | 1 | Done |
+| US-05 | Face recognition | As a user, I want the K210 to recognise a previously enrolled face so that the system can identify it. | Must | 5 | 2 | Done |
+| US-06 | Face recognition | As a user, I want to enrol up to two faces with the K1 button so that the project matches the supplied firmware's live capacity. | Must | 5 | 2 | Done |
+| US-07 | Face recognition | As a user, I want the two enrolled face slots mapped to digits 1 and 2, with all other slots shown as `?`, so that the code matches the live demonstration. | Must | 3 | 1 | Done |
+| US-08 | Data protection | As a privacy-conscious user, I want recognised face records converted to keyed SHA-256 digests so that raw identity data is not displayed in the log. | Must | 5 | 1 | Done |
+| US-09 | Data protection | As a developer, I want the hashing secret kept outside GitHub so that another person cannot reproduce the digest without the key. | Must | 2 | 1 | Done |
+| US-10 | Data protection | As a system user, I want unknown and malformed records excluded from hashing so that only valid recognised faces create protected records. | Must | 2 | 1 | Done |
+| US-11 | Integration | As a user, I want the face-to-number-to-hash tasks to run on the physical robot so that the demonstration is repeatable. | Must | 8 | 2 | Done |
+| US-12 | Quality | As a developer, I want automated and hardware test evidence so that the project claims are supported and repeatable. | Should | 5 | 2 | Done |
+| US-13 | Agile delivery | As the project owner, I want a maintained backlog, sprint plan and burndown chart so that the Agile process is visible. | Must | 5 | 1 | Done |
+| US-14 | Agile delivery | As the project owner, I want meaningful commits in the required role branches so that contribution evidence is available. | Must | 3 | 1 | Done |
+| US-15 | Technical documentation | As an assessor, I want a Technical Report containing the Agile process, implementation, source and Git evidence so that the project can be evaluated. | Must | 8 | 3 | In Progress |
+| US-16 | Socio-technical analysis | As an assessor, I want a Socio-Technical Analysis Report covering privacy, data protection, IP, stakeholders and design so that the social impact is clear. | Must | 8 | 3 | In Progress |
+| US-17 | Career development | As a student, I want a Career Development Plan linked to the IoT industry and public professional profiles so that my direction is evidenced. | Must | 8 | 3 | In Progress |
+| US-18 | Presentation | As an assessor, I want a concise presentation that explains the design and demonstrates the running system. | Must | 5 | 3 | Done |
+| US-19 | Demonstration | As an assessor, I want a Bilibili video showing the project, robot, Tasks 1-3 and terminal output so that the project can be verified. | Must | 8 | 3 | Done |
+| US-20 | Release | As the project owner, I want all deliverables checked and submitted together so that the project is complete and consistent. | Must | 5 | 3 | In Progress |
 | US-21 | Quality | As a user, I want custom number images instead of basic text if time permits so that the LED display is more distinctive. | Could | 3 | 3 | To Do |
-| US-22 | Data protection | As a privacy-conscious user, I want a documented limitation of hashing a small face ID so that the report does not overstate anonymisation. | Should | 2 | 1 | In Progress |
+| US-22 | Data protection | As a privacy-conscious user, I want a documented limitation of hashing a small face ID or feature so that the report does not overstate anonymisation. | Should | 2 | 1 | Done |
 
 ## Acceptance Criteria
 
@@ -126,7 +129,7 @@ demonstration video.
 
 - Face ID 0 displays `1`.
 - Face ID 1 displays `2`.
-- Face ID 2 displays `3`.
+- A non-match or any other face slot displays `?`.
 - The same result does not flicker or continuously repeat on the matrix.
 
 ### US-04: Display unknown or invalid results
@@ -137,14 +140,16 @@ demonstration video.
 
 ### US-05: Recognise enrolled faces
 
-- At least three consenting faces can be enrolled.
+- At least two consenting faces can be enrolled in the supplied two-slot
+  firmware.
 - Each enrolled face produces the expected face ID after recognition.
 - The recognition result is demonstrated under suitable indoor lighting.
 
-### US-06: Enrol three faces
+### US-06: Enrol the supported faces
 
 - The K1 button enrols one new face at a time.
-- The K210 shows face IDs 0, 1 and 2 after enrolment.
+- The supplied K210 program accepts two enrolments and reports face slots
+  0 and 1.
 - The enrolment sequence is captured as evidence in the Technical Report.
 
 ### US-07: Map face IDs to numbers
@@ -179,9 +184,11 @@ demonstration video.
 
 - The K210 recognises a face and sends the ID to the micro:bit.
 - The micro:bit displays the mapped number.
-- The computer monitor receives the face event and displays its digest.
-- The process can be repeated for faces 0, 1 and 2 without restarting the
-  system.
+- The K210 hashes a matched face feature for the Task 3 SHA-256 output.
+- The desktop prototype separately demonstrates keyed HMAC-SHA-256 event
+  records and terminal monitoring.
+- The two supplied enrolment slots can be shown without restarting between
+  recognitions.
 
 ### US-12: Provide quality evidence
 
@@ -231,7 +238,8 @@ demonstration video.
   analysed.
 - The report reflects on suitability for future employment.
 - A preliminary business plan and links to an online CV and portfolio are
-  included.
+  included; the CV and wider portfolio may be hosted separately from this
+  project repository.
 
 ### US-18: Produce the presentation
 
@@ -242,10 +250,9 @@ demonstration video.
 
 ### US-19: Produce the demonstration video
 
-- The video is approximately five minutes long.
+- The video is concise and stays within the course time guidance.
 - It introduces the project purpose and shows the physical setup.
-- It demonstrates the LED numbers, face recognition and Python digest
-  output.
+- It demonstrates the LED numbers, face recognition and hash output.
 - It is uploaded to Bilibili and the URL is included in the report.
 - All visible content is in English except the approved school logo.
 
@@ -299,7 +306,7 @@ An item is done when:
 
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
-| Shared hardware availability | Delays integration testing | Agree access times and test desktop logic first |
+| Single-person workload | Reports and release checks compete for time | Keep optional work outside the critical path and track partial progress separately |
 | V1/V2 carrier-board differences | Firmware or pin mismatch | Record the board version and verify P1/P2 wiring |
 | K210 model files missing or renamed | Camera examples fail | Preserve the supplied directory structure and back up the TF card |
 | Poor lighting or face angle | Unstable recognition | Use controlled lighting and test multiple distances |
@@ -309,11 +316,13 @@ An item is done when:
 
 ## Immediate Next Actions
 
-1. Confirm the two team members and assign Product Owner, Scrum Master
-   and development responsibilities.
-2. Create `sprint_plan.md` and the burndown data on the `scrum-master`
-   branch.
-3. Add planned and actual task status after each work session.
-4. Complete hardware verification before marking any physical
-   demonstration item as done.
-5. Review this backlog at the start and end of every sprint.
+1. Insert the final Bilibili URL and Git-history evidence into the
+   Technical Report, then export and inspect the PDF.
+2. Align the Socio-Technical Analysis with the observed two-slot K210
+   firmware and the separate desktop HMAC prototype, then export the PDF.
+3. Publish the online CV and broader portfolio separately, add their public
+   links to the CDP and export the PDF.
+4. Complete the release checklist, verify all public links in a private
+   browser window and submit before 20 December 2026.
+5. Keep US-21 (optional custom LED images) unscheduled unless the required
+   documents and release checks are already complete.

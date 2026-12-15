@@ -1,6 +1,35 @@
 # ProjectRobot2_2026
 
-Software prototype for the Tiny:bit Pro face-recognition project.
+Completed single-student submission repository for Project Robot 2 and the
+Project 5 Tiny:bit Pro tasks.
+
+**Demonstration video:** <https://www.bilibili.com/video/BV1zYUKzREPN/>
+
+## Project 5 deliverables
+
+| Area | Location |
+| --- | --- |
+| Final sprint plan, reviews and retrospectives | [`agile/sprint_plan.md`](agile/sprint_plan.md) |
+| Updated Product Backlog | [`agile/product_backlog.md`](agile/product_backlog.md) |
+| Editable burndown chart (15 December actual) | [`agile/burndown_chart.xlsx`](agile/burndown_chart.xlsx) |
+| Task 1 LED program | [`tasks/task1_led_display.py`](tasks/task1_led_display.py) |
+| Enhanced Task 2 micro:bit program | [`tasks/task2_face_recognition.py`](tasks/task2_face_recognition.py) |
+| Shared supplied K210 firmware and Task 3 PC check | [`third_party/courseware/`](third_party/courseware/) |
+| Task notes and attribution | [`tasks/README.md`](tasks/README.md) |
+| Git evidence screenshots | [`docs/evidence/git-history/`](docs/evidence/git-history/) |
+| Technical Report, analysis and CDP drafts | [`reports/`](reports/) |
+
+The enhanced Task 2 program is based on the behaviour observed during the
+hardware demonstration, but it is a new structured implementation. It uses
+an explicit mapping table, a resynchronising frame assembler, strict field
+validation, optional trailing-comma handling, deduplicated terminal events
+and a startup notification. The supplied K210 firmware is kept separately
+under `third_party/courseware/` with attribution.
+
+## Earlier desktop prototype
+
+The repository also retains the original software prototype for the
+Tiny:bit Pro face-recognition project.
 
 The project has three functional parts:
 
@@ -31,6 +60,9 @@ From this directory:
 python -m unittest discover -s tests -v
 python -m host.simulate
 ```
+
+The suite currently contains 24 tests: the 14 original prototype tests and
+10 tests for the enhanced Task 2 micro:bit implementation.
 
 Set a private demonstration secret before running the simulator:
 
@@ -113,12 +145,17 @@ python -m host.serial_probe
 The micro:bit program prints `SYSTEM,READY` after startup and
 `FACE,<id>` when the recognition state changes.
 
-## Terminal-enabled version of the supplied Task 2 code
+## Terminal-enabled Task 2 versions
 
-`microbit/microbit_k210_terminal.py` preserves the original supplied
-display behaviour and adds Python-terminal reporting for mapped faces.
-Flash this file instead of the original `microbit_k210.py` when terminal
-output is required. The original archive is not modified.
+`tasks/task2_face_recognition.py` is the final enhanced Task 2 version used
+for this submission. It preserves the working LED and terminal behaviour
+while adding the protocol and structure improvements listed in
+[`tasks/README.md`](tasks/README.md).
+
+`microbit/microbit_k210_terminal.py` is the earlier terminal-ready variant
+from the hardware investigation. It remains in Git history as an
+intermediate implementation, but it is not the final Task 2 submission
+file.
 
 Start the monitor first:
 
@@ -127,9 +164,10 @@ $env:FACE_HASH_SECRET = "replace-with-a-private-course-secret"
 python -m host.serial_monitor
 ```
 
-When Face 0 or Face 1 is recognised, the LED still shows `1` or `2` for
-two seconds, and the monitor prints the face ID, display value and digest.
-An unknown face still shows `?` and does not create a digest.
+When registered slot 0 or slot 1 is recognised, the LED shows `1` or `2`
+for two seconds, and the monitor prints the face ID, display value and
+digest. An unregistered face or any other slot shows `?` and does not
+create a digest or mapped `FACE` terminal event.
 
 ## Hardware verification checklist
 
@@ -139,8 +177,11 @@ An unknown face still shows `?` and does not create a digest.
   that shares P1.
 - Confirm K210 UART TX/RX are connected to micro:bit P2/P1 respectively.
 - Confirm both sides use 115200 baud.
-- Register three faces by pressing K1 for each new face.
-- Show IDs 0, 1, and 2 to verify the LED mapping.
+- Register the supported faces by pressing K1 for each new face. The
+  supplied K210 program allows two active enrolments. The final enhanced
+  Task 2 program maps exactly `0 -> 1` and `1 -> 2`; all other results show
+  `?`.
+- Show each enrolled face to verify the LED mapping.
 - Disconnect the K210 before testing malformed packets in the simulator.
 - Verify that the digest changes when the secret key changes.
 

@@ -5,290 +5,155 @@
 | Field | Value |
 | --- | --- |
 | Project | Project Robot2: Using Agile with micro:bit Robot - Face Recognition |
-| Repository owner | ShawnLay44 |
-| Branch | `developer` |
-| Evidence date | 13 December 2026 |
-| Software status | Desktop pipeline implemented and tested |
-| Hardware status | Partially observed: K210 camera active and unknown face displays `?`; full three-face verification pending |
+| Repository owner | WuLei (GitHub: ShawnLay44) |
+| Delivery mode | Single-student completion |
+| Evidence date | 15 December 2026 |
+| Implementation status | Tasks 1-3 implemented and demonstrated |
+| Automated tests | 24 passed |
+| Demonstration | <https://www.bilibili.com/video/BV1zYUKzREPN/> |
 
-This document records software that has actually been implemented and
-tested. Hardware-dependent acceptance criteria remain open until the
-micro:bit, K210 camera module and shared robot are available.
+This document records the software and evidence retained in the repository.
+Supplied courseware is identified separately from the enhanced Task 2
+implementation and the earlier desktop prototype.
 
-## Implementation Objective
+## Demonstrated Behaviour
 
-The implemented software provides three functions:
+| Task | Behaviour | Source |
+| --- | --- | --- |
+| Task 1 | Starts at `1`; button A cycles `1 -> 2 -> 3 -> 1` | `tasks/task1_led_display.py` (supplied code, unchanged) |
+| Task 2 | Registered slot 0 shows `1`; registered slot 1 shows `2`; unregistered faces or any other slot show `?` | `tasks/task2_face_recognition.py` (enhanced) |
+| Task 2 terminal | Only mapped faces emit `FACE,0` or `FACE,1` on USB; `?` emits no mapped event | `tasks/task2_face_recognition.py` |
+| Task 3 | On a matched face, K1 computes SHA-256 of the current face feature; LCD shows the prefix and K210 console can show the full digest | `third_party/courseware/k210/main.py` |
+| Task 3 PC check | Hashes fixed sample bytes and prints deterministic-comparison booleans | `third_party/courseware/task3_pc_face_hash.py` |
 
-1. Receive and validate a face-recognition packet from the K210 vision
-   module.
-2. Map recognised face IDs 0, 1 and 2 to the LED values 1, 2 and 3.
-3. Generate a keyed SHA-256 digest for each recognised and mapped face
-   without storing a raw face image.
+The supplied K210 program sets `ENROLLMENT_LIMIT = 2`. The final Task 2
+program therefore maps only slots 0 and 1 to digits 1 and 2. A non-match or
+any other slot displays `?`; the mapping is not a claim that a third
+enrolment exists in the supplied firmware.
 
-The desktop simulation and automated tests allow development and
-verification before hardware integration.
-
-## System Architecture
+## System and Data Flow
 
 ```text
-K210 camera and face-recognition model
-                |
-                | UART, 115200 baud
-                | K210 TX -> micro:bit P2
-                | K210 RX <- micro:bit P1
-                v
-micro:bit MicroPython program
-                |
-                +--> 5x5 LED matrix number
-                |
-                +--> USB serial event to desktop monitor
-                              |
-                              v
-                 Python face session and hashing
-                              |
-                              +--> configured number
-                              +--> keyed SHA-256 digest
+Tiny:bit Pro K210 camera
+    |
+    | face recognition, UART 115200 baud
+    v
+Enhanced micro:bit Task 2
+    |
+    +--> LED: slot 0 -> 1, slot 1 -> 2, otherwise ?
+    |
+    +--> brief USB console event: FACE,0 or FACE,1
+              |
+              v
+    Earlier desktop prototype: mapping + keyed HMAC-SHA-256
+
+K210 matched face + K1
+    |
+    +--> SHA-256 of extracted face feature
+              |
+              +--> LCD prefix
+              +--> full digest on K210 console
 ```
 
-The K210 performs face recognition. The micro:bit does not run the face
-recognition model itself.
+The K210 feature-hash demonstration and the desktop keyed-hash prototype
+are distinct. Plain SHA-256 on the K210 is not encryption or anonymisation.
+The desktop HMAC prototype uses `FACE_HASH_SECRET` and does not represent
+the algorithm running inside the supplied K210 program.
+
+## Enhanced Task 2 Design
+
+`tasks/task2_face_recognition.py` preserves the demonstrated behaviour while
+adding structure and validation:
+
+1. `FACE_NUMBERS` is the single explicit mapping: `{0: "1", 1: "2"}`.
+2. `FrameAssembler` resynchronises on `$`, discards oversized frames and
+   recovers after noise or an incomplete frame.
+3. The supplied K210 output contains a comma before `#`, for example
+   `$08Y00,#`. One optional trailing comma is accepted explicitly.
+4. A valid `08Y` frame must contain exactly two decimal digits. Slot 0 maps
+   to `1`, slot 1 maps to `2`, and every other slot maps to `?`.
+5. A valid no-match such as `$08N,#` maps to `?`.
+6. Malformed or unrelated frames are ignored without changing the display.
+7. Repeated identical results do not repeatedly emit terminal events.
+8. A result remains visible for two seconds and then clears.
+9. `SYSTEM,READY` is sent at startup before routing the UART to the K210.
+
+### Observed Packet Compatibility
+
+| Input | Meaning | Enhanced result |
+| --- | --- | --- |
+| `$08Y00,#` | Registered face in slot 0 | LED `1`, terminal `FACE,0` |
+| `$08Y01,#` | Registered face in slot 1 | LED `2`, terminal `FACE,1` |
+| `$08Y02,#` | Recognised slot outside final map | LED `?`, no mapped event |
+| `$08N,#` | No registered face matched | LED `?`, no mapped event |
+| `$09Y00,#` | Wrong class | Ignored |
+| Noise or incomplete frame | Malformed input | Ignored |
 
 ## Source File Responsibilities
 
-| File | Responsibility | Current status |
-| --- | --- | --- |
-| `microbit/main.py` | Initialise UART, parse K210 packets, update the LED matrix and report face events over USB serial | Implemented; hardware test pending |
-| `host/k210_protocol.py` | Parse the K210 face-recognition protocol and extract complete frames from buffered serial text | Implemented and tested |
-| `host/privacy.py` | Generate keyed SHA-256 digests and validate face IDs and secrets | Implemented and tested |
-| `host/face_session.py` | Coordinate face-ID mapping, unknown handling and digest generation | Implemented and tested |
-| `host/simulate.py` | Run representative packets without hardware | Implemented and tested |
-| `host/serial_monitor.py` | Read face events from the micro:bit USB serial port and display the mapped value and digest | Implemented; hardware test pending |
-| `tests/test_k210_protocol.py` | Test valid, unknown, malformed and buffered K210 packets | Passing |
-| `tests/test_privacy.py` | Test deterministic hashing, key sensitivity and input validation | Passing |
-| `tests/test_face_session.py` | Test face-to-number mapping and unknown or invalid handling | Passing |
-| `tests/test_serial_monitor.py` | Test automatic micro:bit USB serial-port discovery | Passing |
-
-## K210 Serial Protocol
-
-The official Yahboom K210 MakeCode extension uses a frame beginning with
-`$`, ending with `#`, and containing a two-digit class code.
-
-The face-recognition frame format is:
-
-```text
-$08Yxx#
-```
-
-| Position | Meaning |
+| Path | Responsibility |
 | --- | --- |
-| `$` | Frame start |
-| `08` | Face-recognition result |
-| `Y` | A registered face was recognised |
-| `N` | No registered face matched |
-| `xx` | Two-digit face ID from 00 to 99 |
-| `#` | Frame end |
-
-The official extension maps a correct `$08N...#` packet to `-1`. It maps
-a frame with the wrong class or malformed structure to `-2`.
-
-### Parser Behaviour
-
-- `$08Y00#` returns face ID `0`.
-- `$08Y01#` returns face ID `1`.
-- `$08Y02#` returns face ID `2`.
-- `$08N#` and `$08N00#` return the unknown-face value `-1`.
-- A malformed or unrelated packet returns `-2`.
-- Incomplete data remains in the receive buffer until the `#` terminator
-  arrives.
-- Text before the most recent `$` is discarded as serial noise.
-
-## Face-to-Number Mapping
-
-The configured mapping is stored in one source location:
-
-```python
-FACE_TO_NUMBER = {
-    0: "1",
-    1: "2",
-    2: "3",
-}
-```
-
-| K210 face ID | LED display | System meaning |
-| ---: | --- | --- |
-| 0 | 1 | First enrolled person or approved test record |
-| 1 | 2 | Second enrolled person or approved test record |
-| 2 | 3 | Third enrolled person or approved test record |
-| Other recognised ID | `?` | Unmapped face |
-| `-1` | `?` | No registered face matched |
-| `-2` | No LED change | Malformed packet or invalid data |
-
-The micro:bit and desktop monitor use `?` for an unknown face. The
-desktop monitor uses `!` for invalid data.
-
-## Data Protection Implementation
-
-The hashing function uses HMAC-SHA-256:
-
-```python
-hmac.new(
-    secret_key,
-    "face-id:{:02d}".format(face_id).encode("ascii"),
-    hashlib.sha256,
-).hexdigest()
-```
-
-The output is a 64-character hexadecimal digest.
-
-### Security Properties Demonstrated
-
-- The same face ID and secret produce the same digest.
-- Different face IDs produce different digests.
-- Changing the secret produces a different digest.
-- Unknown, unmapped and malformed records do not produce digests.
-- The secret is read from the `FACE_HASH_SECRET` environment variable.
-- The source repository does not contain the runtime secret.
-- Raw face photographs are not stored by the software.
-
-### Limitation
-
-The K210 protocol exposes a small numeric face ID rather than the full
-biometric template. Hashing this ID demonstrates keyed data protection,
-but it does not anonymise a face template. A production system would
-need template encryption, controlled key management, consent handling,
-retention limits and deletion controls.
+| `tasks/task1_led_display.py` | Unchanged supplied Task 1 LED cycle |
+| `tasks/task2_face_recognition.py` | Enhanced Task 2 micro:bit implementation |
+| `third_party/courseware/k210/main.py` | Shared supplied Task 2/3 camera, two-slot enrolment and Task 3 feature hashing |
+| `third_party/courseware/task3_pc_face_hash.py` | Supplied optional fixed-byte SHA-256 PC check |
+| `microbit/main.py` | Earlier prototype micro:bit implementation |
+| `host/k210_protocol.py` | Prototype frame parsing and buffered stream extraction |
+| `host/privacy.py` | Prototype keyed HMAC-SHA-256 and input validation |
+| `host/face_session.py` | Prototype mapping, unknown handling and digest orchestration |
+| `host/serial_monitor.py` | Prototype PC monitor for `FACE,<slot>` events |
+| `tests/test_task2_face_recognition.py` | Ten enhanced Task 2 tests using a desktop micro:bit stub |
+| `tests/test_*.py` (other files) | Fourteen prototype tests |
+| `docs/evidence/git-history/` | Six supplied single-author GitHub and terminal evidence captures |
 
 ## Automated Test Results
 
-### Test Command
+Command:
 
 ```powershell
-cd "C:\Users\Public\Documents\Project5"
 python -B -m unittest discover -s tests -v
 ```
 
-### Observed Result
+Result on 15 December 2026:
 
 ```text
-Ran 14 tests in 0.001s
+Ran 24 tests in 0.003s
+
 OK
 ```
 
-### Test Coverage
-
-| Test | Input or condition | Expected result | Status |
-| --- | --- | --- | --- |
-| Registered face 0 | `$08Y00#` | Face ID 0 | Pass |
-| Registered face 1 | `$08Y01#` | Face ID 1 | Pass |
-| Registered face 2 | `$08Y02#` | Face ID 2 | Pass |
-| Unknown face | `$08N#` | `-1` and no digest | Pass |
-| Unknown face with ID | `$08N00#` | `-1` and no digest | Pass |
-| Short frame | `$08Y0#` | Invalid result | Pass |
-| Non-numeric face ID | `$08YAB#` | Invalid result | Pass |
-| Wrong class | `$09Y00#` | Invalid result | Pass |
-| Unexpected status | `$08X00#` | Invalid result | Pass |
-| Multiple buffered frames | Noise plus two complete frames | Both frames extracted in order | Pass |
-| Deterministic hash | Same face and secret twice | Identical 64-character digest | Pass |
-| Key sensitivity | Same face with two secrets | Different digests | Pass |
-| Input validation | Empty secret and invalid face ID | Appropriate exception | Pass |
-| End-to-end session mapping | Face IDs 0, 1 and 2 | Displays 1, 2 and 3 | Pass |
-| micro:bit auto-detection | Matching and non-matching USB VID/PID devices | Finds the micro:bit port and ignores other devices | Pass |
-
-## Desktop Simulation Evidence
-
-### Test Command
-
-```powershell
-$env:FACE_HASH_SECRET = "developer-evidence-secret"
-python -B -m host.simulate
-```
-
-### Observed Output
-
-```text
-packet        face_id  display  status      digest
-----------------------------------------------------------------------------------------
-$08Y00#       0        1        recognised  ddab96d9e54fe90ae0786044e0bdfc1f0d41626207cf6299a640e3ae46c25d60
-$08Y01#       1        2        recognised  7bb0c23fe93a65d8dd30f7c7ee46108c4a7c0c1de325619201271f650acff50b
-$08Y02#       2        3        recognised  228f034c2616648fbee5b3bdc714a75613d849e3c506cf9084eb6ae5d43d51df
-$08N#         -1       ?        unknown     -
-$08Y99#       99       ?        unmapped    -
-$09Y00#       -2       !        invalid     -
-noise         -2       !        invalid     -
-```
-
-The digest values are deterministic for the documented demonstration
-secret and are not secret production credentials.
-
-## Hardware Verification Still Required
-
-The following items must not be marked complete until tested on the
-physical robot:
-
-| Verification | Required evidence | Status |
+| Area | Coverage | Result |
 | --- | --- | --- |
-| Confirm bottom switch is set to TXD1 rather than MIC | Photograph of the switch position | Pending |
-| Confirm carrier-board version | Labeled photograph of V1 or V2 board | To Do |
-| Confirm P1/P2 UART wiring | Photograph and packet capture | To Do |
-| Verify 115200 baud communication | Received `$08Yxx#` packet | To Do |
-| Display 1, 2 and 3 on the LED matrix | Photo or continuous video | To Do |
-| Enrol three consenting faces with K1 | Enrolment footage | To Do |
-| Recognise all three faces | Live demonstration | To Do |
-| Run digest output continuously | Desktop screen recording | To Do |
-| Recover after K210 or battery restart | Restart test note | To Do |
+| Enhanced Task 2 mapping and parsing | Explicit two-slot map; trailing comma; `?`; unmapped slot; malformed bodies | Pass |
+| Enhanced Task 2 framing | Multiple frames and noise; nested `$` recovery; oversized frame; stray terminator | Pass |
+| Prototype K210 protocol | Registered IDs, unknown, malformed and buffered frames | Pass |
+| Prototype privacy and session | Determinism, key sensitivity, invalid input, mapping and unknown exclusion | Pass |
+| Serial-port discovery | USB identity matching and missing-device handling | Pass |
+| **Total** | **24 tests** | **24 Pass** |
 
-## Technical Report Evidence Checklist
+## Hardware and Demo Evidence
 
-Capture and retain the following evidence when hardware becomes
-available:
-
-1. Wide photograph of the car before power is applied.
-2. Close photograph of the micro:bit and carrier board.
-3. Clear photograph of K210 TX/RX wiring.
-4. Photograph showing V1 or V2 board marking.
-5. Screenshot or terminal capture of one valid K210 packet.
-6. LED matrix photographs for face IDs 0, 1 and 2.
-7. K210 camera screen after each face is enrolled.
-8. Desktop monitor showing face ID, display value and digest.
-9. Unknown-face result.
-10. Power-cycle recovery result.
-11. Test-matrix completion record.
-12. Git history showing commits on all role branches.
-
-## Reproduction Commands
-
-Syntax and test verification:
-
-```powershell
-python -m py_compile microbit/main.py
-python -m unittest discover -s tests -v
-```
-
-Simulation:
-
-```powershell
-$env:FACE_HASH_SECRET = "replace-with-a-private-course-secret"
-python -m host.simulate
-```
-
-Desktop serial monitor after hardware integration:
-
-```powershell
-python -m pip install -r requirements.txt
-$env:FACE_HASH_SECRET = "replace-with-a-private-course-secret"
-python -m host.serial_monitor --port COM3
-```
-
-## Current Implementation Status
-
-| Work item | Status | Evidence |
+| Item | Status | Evidence |
 | --- | --- | --- |
-| Software architecture | Complete | Source modules and README |
-| K210 parser | Complete | Protocol tests |
-| Face-to-number mapping | Complete in software | Session tests and simulator |
-| Keyed face-record hashing | Complete in software | Privacy tests and simulator |
-| Unknown and malformed handling | Complete in software | Parser and session tests |
-| Hardware UART verification | Pending | Requires physical robot |
-| Three-face recognition | Pending | Requires controlled test participants |
-| Final evidence pack | In Progress | Evidence checklist above |
+| Task 1 LED sequence | Demonstrated | Recorded Project 5 video |
+| Task 2 registered faces show 1 and 2 | Demonstrated | Recorded Project 5 video and supplied firmware limits |
+| Task 2 unregistered face shows `?` | Demonstrated and tested | Recorded video and automated tests |
+| Task 3 SHA-256 output | Demonstrated | Recorded Project 5 video |
+| Single-author Git history | Captured | Six screenshots under `docs/evidence/git-history/` |
+| Carrier-board version close-up | Not separately stored | Use the recorded demonstration as primary evidence |
+| Power-cycle board-version test record | Not separately documented | Avoid claiming a separate controlled test |
 
+The final demonstration is available at:
+
+<https://www.bilibili.com/video/BV1zYUKzREPN/>
+
+## Remaining Release Work
+
+1. Export the final reports to PDF and inspect pagination and line wrapping.
+2. Publish the one-page online CV and replace the CDP link placeholder.
+3. Decide whether to publish a broader multi-project portfolio and add its
+   link to the CDP.
+4. Run the final link, English-text and clean-repository checks.
+5. Submit before 20 December 2026.
+
+Optional US-21 custom LED images remain outside the critical path.

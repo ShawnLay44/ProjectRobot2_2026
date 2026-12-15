@@ -114,13 +114,14 @@ template.
 | Face-to-number mapping | Pass |
 | Unknown and malformed input | Pass |
 | Keyed hashing | Pass |
-| Total automated tests | 14 pass |
-| Physical three-face test | Add final result |
+| Total automated tests | 24 pass |
+| Physical Task 2 demonstration | Two enrolled faces show 1 and 2; unregistered face shows `?` |
 
 **Speaker point**
 
-Show that the parser rejects malformed data and that mapping and hashing
-behaviour is repeatable. State the actual hardware result once tested.
+Show that the parser rejects malformed data, that mapping and hashing
+behaviour is repeatable, and that the final Task 2 code matches the recorded
+two-registration demonstration.
 
 ## Slide 9: Agile Delivery
 

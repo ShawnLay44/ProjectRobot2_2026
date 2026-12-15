@@ -1,272 +1,272 @@
-# Sprint Plan
+# Sprint Plan and Review Record
 
 ## Plan Information
 
 | Field | Value |
 | --- | --- |
 | Project | Project Robot2: Using Agile with micro:bit Robot - Face Recognition |
-| Repository owner | ShawnLay44 |
+| Repository owner | WuLei (GitHub: ShawnLay44) |
 | Planning date | 3 December 2026 |
+| Review status date | 15 December 2026 |
 | Submission target | 19 December 2026 |
 | Course deadline | 20 December 2026 |
-| Team size | Two students |
-| Hardware allocation | One shared Tiny:bit Pro robot |
-| Source of work | `product_backlog.md` |
+| Delivery mode | Single-student completion |
+| Hardware platform | One Tiny:bit Pro robot with K210 camera |
+| Source of work | `agile/product_backlog.md` |
+| Editable tracking file | `agile/burndown_chart.xlsx` |
 
 ## Delivery Approach
 
-The project uses three short sprints. Each sprint ends with a review of
-completed work, a check against the acceptance criteria and an update
-to the burndown data.
+The project is delivered by one student through three short sprints. The
+same person performs the Product Owner, Scrum Master and Developer roles,
+and keeps separate Git branches so the evidence for each role remains easy
+to inspect. Sprint reviews compare accepted work with the sprint goal, and
+the burndown is updated from the Product Backlog.
 
-The final two days are reserved for contingency work. They are not used
-to promise new scope and should only be consumed if an item from Sprint
-3 remains incomplete.
+The final two days are a release buffer for correction and submission. They
+do not add new mandatory scope.
 
-## Team and Role Ownership
+## Roles and Repository Branches
 
-The two students maintain separate GitHub repositories, as agreed with
-the instructor. Each repository keeps the role branches required by the
-course:
-
-- `product-owner`
-- `scrum-master`
-- `developer`
-- `main`
-
-Role ownership may rotate between students, but every role branch in
-each individual repository must contain meaningful and honest evidence
-of work performed by that repository owner.
-
-| Responsibility | Primary owner | Support |
+| Role | Owner | Evidence on the role branch |
 | --- | --- | --- |
-| Backlog and acceptance criteria | Product Owner | Both students |
-| Sprint tracking and impediments | Scrum Master | Both students |
-| Software and hardware testing | Developer | Both students |
-| Technical Report | Both students | Not applicable |
-| Socio-Technical Analysis | Both students | Not applicable |
-| Career Development Plan | Individual student | Partner review |
-| Presentation and video | Both students | Not applicable |
+| Product Owner | WuLei | Backlog order, user stories and acceptance criteria |
+| Scrum Master | WuLei | Sprint plan, burndown, impediments, review and retrospective |
+| Developer | WuLei | Task code, prototype modules, tests and implementation evidence |
+| Integration | WuLei | Accepted work merged into `main` |
+
+The role branches remain available for audit. The final integrated state is
+on `main`, and GitHub and terminal captures of the commit history are stored
+in `docs/evidence/git-history/`.
 
 ## Working Agreements
 
-- Test software logic on a computer before reserving the shared robot.
-- Record the car owner, board version and test time for each hardware
-  session.
-- Do not claim work that was not performed.
-- Use English for code comments, filenames, screenshots, reports and
-  presentation content.
-- Commit small, meaningful changes with clear messages.
-- Do not commit secrets, personal data or raw face images.
-- Update the burndown chart at the end of each working day.
-- A task is complete only when its acceptance criteria and Definition
-  of Done are satisfied.
+- Test software logic on a computer before each hardware session.
+- Record the evidence for every hardware claim and distinguish observed
+  behaviour from planned work.
+- Use English for submitted code comments, filenames, screenshots, reports
+  and presentation content.
+- Commit small changes with clear messages and keep secrets out of Git.
+- Do not commit raw face images, biometric templates or private keys.
+- Mark a story Done only when its acceptance criteria and Definition of Done
+  are met.
+- Leave missed daily burndown entries blank instead of back-filling guessed
+  values.
 
 ## Sprint Cadence
 
 | Event | Timing | Output |
 | --- | --- | --- |
-| Sprint planning | Start of each sprint | Sprint goal and selected stories |
-| Daily coordination | Short check-in each working day | Progress and blockers |
-| Sprint review | End of each sprint | Acceptance evidence |
+| Sprint planning | Start of each sprint | Goal and selected stories |
+| Personal check-in | Each working day | Status, blocker and next action |
+| Sprint review | End of each sprint | Accepted evidence and points |
 | Retrospective | End of each sprint | One improvement for the next sprint |
 
 ## Sprint 1: Build the Testable Software Core
 
-**Dates:** 3–7 December 2026
+**Dates:** 3-7 December 2026
+
+**Planned scope:** 27 story points
 
 ### Sprint Goal
 
-Establish the repository, Agile evidence and a tested software pipeline
-for serial parsing, LED number mapping, unknown-result handling and
-keyed face-record hashing.
+Establish the repository, Agile evidence and a tested software pipeline for
+LED mapping, K210 serial parsing, unknown-result handling and protected
+face-record hashing.
 
-### Sprint Backlog
+### Selected Stories
 
-| Story | Task | Owner | Estimate | Acceptance evidence | Status |
-| --- | --- | --- | ---: | --- | --- |
-| US-03 | Define the face-to-number mapping and LED display logic | Developer | 2 h | Source code and mapping tests | In Progress |
-| US-03 | Prepare visible number output for IDs 0, 1 and 2 | Developer | 1 h | Unit test or hardware photo | In Progress |
-| US-04 | Implement unknown and malformed-result handling | Developer | 1 h | Unit tests and simulator output | In Progress |
-| US-07 | Centralise the configured face mapping | Developer | 1 h | One mapping table in source | In Progress |
-| US-08 | Implement keyed SHA-256 face-record hashing | Developer | 2 h | Determinism and key-change tests | In Progress |
-| US-09 | Move the hashing secret outside source control | Developer | 1 h | Environment-variable usage | In Progress |
-| US-10 | Prevent unknown and malformed results from hashing | Developer | 1 h | Exclusion tests | In Progress |
-| US-13 | Write backlog, sprint plan and burndown data | Product Owner / Scrum Master | 4 h | Committed Agile files | In Progress |
-| US-14 | Create role branches and contribution history | Both students | 2 h | Remote branch evidence | In Progress |
-| US-22 | Record hashing limitations for the report | Product Owner | 1 h | Report paragraph outline | In Progress |
+| Story | Scope | Estimate | Final status | Acceptance evidence |
+| --- | --- | ---: | --- | --- |
+| US-03 | Display the mapped number | 3 | Done | LED mapping code and tests |
+| US-04 | Unknown and invalid result handling | 2 | Done | Mapping tests and simulator |
+| US-07 | Central face-slot mapping | 3 | Done | One mapping table in source |
+| US-08 | Keyed SHA-256 face-record digest | 5 | Done | Determinism and key tests |
+| US-09 | Keep the hashing secret outside Git | 2 | Done | Environment-variable input |
+| US-10 | Exclude unknown and malformed records | 2 | Done | Session and privacy tests |
+| US-13 | Backlog, sprint plan and burndown | 5 | Done | Agile files and workbook |
+| US-14 | Role branches and commit history | 3 | Done | Four remote branches |
+| US-22 | Document hashing limitations | 2 | Done | Analysis in reports |
+| **Total** |  | **27** | **27 accepted** |  |
 
-### Sprint 1 Deliverables
+### Sprint 1 Review
 
-- Product Backlog and acceptance criteria.
-- Sprint Plan and editable Burndown Chart.
-- Working desktop simulation.
-- Passing protocol, mapping and hashing tests.
-- Commits on `product-owner`, `scrum-master` and `developer`.
+The sprint goal was met. All 27 planned points were accepted. The software
+modules separated protocol parsing, face-to-number mapping, protected
+hashing and serial-monitor discovery, and the automated suite passed.
+The backlog, sprint plan, burndown workbook and role branches were also in
+place. No scope change was required.
 
-### Sprint 1 Review Questions
+### Sprint 1 Retrospective
 
-- Do all recognised face IDs map to the intended LED values?
-- Do unknown and malformed inputs avoid creating hashes?
-- Can a second reviewer understand the mapping and hashing logic?
-- Are current task statuses accurately reflected in the burndown?
+- **Helped:** separating protocol, mapping and privacy logic made each part
+  testable before hardware was available.
+- **Slowed delivery:** early hardware access and UART assumptions were not
+  yet validated on the physical robot.
+- **Improvement:** reserve focused hardware sessions and test every protocol
+  assumption against captured device behaviour.
 
 ## Sprint 2: Integrate and Verify the Robot
 
-**Dates:** 8–12 December 2026
+**Dates:** 8-14 December 2026
+
+**Planned scope:** 33 story points
 
 ### Sprint Goal
 
-Run the tested software on the Tiny:bit Pro hardware, verify K210 face
-recognition and demonstrate face-to-number-to-hash processing with three
-enrolled faces.
+Run the three Project 5 tasks on the Tiny:bit Pro, verify micro:bit and K210
+behaviour, capture terminal evidence and collect material for the reports
+and demonstration.
 
-### Sprint Backlog
+### Selected Stories
 
-| Story | Task | Owner | Estimate | Acceptance evidence | Status |
-| --- | --- | --- | ---: | --- | --- |
-| US-01 | Record V1/V2 board version, wiring and power checks | Developer | 2 h | Labeled hardware photographs | To Do |
-| US-02 | Verify UART on P1/P2 at 115200 baud | Developer | 2 h | Captured serial packet | To Do |
-| US-05 | Enrol and recognise Face A | Both students | 1 h | Camera and LED result | To Do |
-| US-05 | Enrol and recognise Face B | Both students | 1 h | Camera and LED result | To Do |
-| US-05 | Enrol and recognise Face C | Both students | 1 h | Camera and LED result | To Do |
-| US-06 | Record the K1 enrolment sequence | Scrum Master | 1 h | Photos and test notes | To Do |
-| US-11 | Run the complete face-to-number-to-hash workflow | Developer | 3 h | Screen recording and log | To Do |
-| US-12 | Test known, unknown, no-face and malformed cases | Both students | 3 h | Completed test matrix | To Do |
+| Story | Scope | Estimate | Final status | Acceptance evidence |
+| --- | --- | ---: | --- | --- |
+| US-01 | Verify robot, board and connections | 5 | Done | Hardware checks and recorded demonstration |
+| US-02 | Verify K210 and micro:bit communication | 5 | Done | UART face events and screen output |
+| US-05 | Recognise enrolled faces | 5 | Done | Two-slot enrolment and recognition |
+| US-06 | Enrol supported faces with K1 | 5 | Done | K210 `ENROLLMENT_LIMIT = 2` run |
+| US-11 | Run the integrated workflow | 8 | Done | Recorded Tasks 1-3 demonstration |
+| US-12 | Automated and hardware evidence | 5 | Done | 24 passing tests and terminal captures |
+| **Total** |  | **33** | **33 accepted** |  |
 
-### Hardware Session Plan
+### Sprint 2 Review
 
-| Session | Primary activity | Evidence to retain |
-| --- | --- | --- |
-| Session 1 | Inspect and photograph the hardware platform | Board version, wiring and power state |
-| Session 2 | Install the micro:bit program and check UART | Terminal packet and LED response |
-| Session 3 | Enrol three faces | Encrypted or consenting test participants only |
-| Session 4 | Run the integrated workflow | Video footage and digest output |
-| Session 5 | Repeat exception and boundary tests | Test matrix and observed results |
+The sprint goal was met. All 33 planned points were accepted. Task 1 cycled
+through the LED values, Task 2 mapped recognised faces to the micro:bit
+display with `?` for a non-match, and Task 3 produced SHA-256 output from
+the supplied K210 feature-hashing workflow. The final demonstration was
+recorded and uploaded to Bilibili. Six screenshots of the single-author Git
+history were retained as delivery evidence.
 
-### Sprint 2 Deliverables
+The supplied camera program supports two simultaneous enrolments. The final
+Task 2 micro:bit code therefore maps exactly slots `0 -> 1` and `1 -> 2`;
+a non-match or any other face slot displays `?`. This matches the recorded
+live demonstration and did not change the story-point baseline.
 
-- Three enrolled test faces.
-- Correct LED values for all three recognised faces.
-- Unknown face and malformed packet behaviour.
-- End-to-end computer output containing the face ID, LED value and
-  keyed digest.
-- Hardware photographs and test records for the Technical Report.
+### Sprint 2 Retrospective
 
-### Sprint 2 Review Questions
-
-- Does the actual K210 packet match the parser assumptions?
-- Are all three faces mapped consistently?
-- Does power cycling preserve the required setup?
-- Does the demonstration remain usable under normal indoor lighting?
+- **Helped:** testing each task incrementally and retaining terminal output
+  produced evidence that could be used directly in the report.
+- **Slowed delivery:** the K210 link and USB console share UART hardware, and
+  the supplied packet includes a trailing comma that a strict parser could
+  reject.
+- **Improvement:** make protocol framing explicit, preserve the working
+  behaviour and add desktop tests for the exact supplied packet shape.
 
 ## Sprint 3: Document, Present and Release
 
-**Dates:** 13–17 December 2026
+**Dates:** 13-17 December 2026
+
+**Planned scope:** 45 story points
+
+**Status at review update:** In progress on 15 December 2026
 
 ### Sprint Goal
 
-Convert the tested implementation into the required reports,
-presentation and five-minute demonstration, then complete release checks.
+Convert the completed implementation and captured evidence into the three
+reports, final presentation and checked GitHub release.
 
-### Sprint Backlog
+### Selected Stories
 
-| Story | Task | Owner | Estimate | Acceptance evidence | Status |
-| --- | --- | --- | ---: | --- | --- |
-| US-15 | Complete Technical Report sections and evidence | Both students | 10 h | Rendered PDF | To Do |
-| US-16 | Complete Socio-Technical Analysis Report | Both students | 8 h | Rendered PDF | To Do |
-| US-17 | Complete CDP Report and portfolio links | Individual student | 8 h | Rendered PDF and working links | To Do |
-| US-18 | Build and rehearse presentation | Both students | 4 h | Final slide deck | To Do |
-| US-19 | Record, edit and upload five-minute video | Both students | 6 h | Bilibili URL | To Do |
-| US-20 | Run the final deliverable checklist | Both students | 3 h | Signed-off submission checklist | To Do |
-| US-21 | Add custom number images if the Must items are complete | Developer | 2 h | Optional LED image evidence | To Do |
+| Story | Estimate | Status at 15 Dec | Progress | Remaining | Evidence or next action |
+| --- | ---: | --- | ---: | ---: | --- |
+| US-15 Technical Report | 8 | In Progress | 75% | 2.0 | Final report edit, Git evidence insertion and PDF export |
+| US-16 Socio-Technical Analysis Report | 8 | In Progress | 85% | 1.2 | Align implementation wording and export PDF |
+| US-17 Career Development Plan | 8 | In Progress | 80% | 1.6 | Publish online CV and replace remaining link placeholders |
+| US-18 Presentation | 5 | Done | 100% | 0 | Opening and technical decks delivered in repository |
+| US-19 Demonstration video | 8 | Done | 100% | 0 | Public Bilibili URL recorded |
+| US-20 Release checklist | 5 | In Progress | 30% | 3.5 | Final PDF, link and clean-repository checks |
+| US-21 Optional custom images | 3 | To Do | 0% | 3.0 | Optional; not on the critical path |
+| **Total** | **45** | **13 fully accepted** |  | **11.3** |  |
 
-### Sprint 3 Deliverables
+### Sprint 3 Review in Progress
 
-- Technical Report PDF.
-- Socio-Technical Analysis Report PDF.
-- Career Development Plan PDF.
-- Presentation.
-- Five-minute Bilibili video.
-- Clean GitHub repository with all required branches and final merge.
+Thirteen points are fully accepted: the presentations are complete and the
+video is available at:
 
-### Sprint 3 Review Questions
+<https://www.bilibili.com/video/BV1zYUKzREPN/>
 
-- Does every report clearly distinguish planned, attempted and completed
-  work?
-- Do screenshots and video contain English text only except the approved
-  school logo?
-- Do the GitHub URL and Bilibili URL open without an authenticated
-  session?
-- Does the video show both the physical interaction and Python output?
+The burndown gives partial credit only where work exists: US-15, US-16,
+US-17 and US-20 remain In Progress because their final documents, links or
+release checks are not complete. US-21 remains optional and unfinished.
+The 15 December weighted result is therefore:
+
+- fully accepted backlog points: 73 of 105 across the whole project;
+- weighted completed points: 93.7 of 105 (89.2%);
+- weighted remaining points: 11.3;
+- status counts: 17 Done, 4 In Progress, 1 To Do, 0 Blocked.
+
+The Sprint 3 review is closed only after the final reports are exported, the
+remaining links are resolved and the release checklist is signed off.
+
+### Sprint 3 Retrospective
+
+- **Helped:** recording the demonstration before final report editing gave
+  concrete evidence for the video URL, task results and Git history.
+- **Slowed delivery:** several draft reports retained earlier prototype
+  wording and placeholders after hardware results were available.
+- **Improvement:** keep the optional LED-image enhancement outside the
+  critical path and finish each required report against an explicit release
+  checklist.
 
 ## Release Buffer
 
-**Dates:** 18–19 December 2026
+**Dates:** 18-19 December 2026
 
-The buffer is reserved for:
-
-- correcting rendering, link or submission defects;
-- replacing unclear screenshots;
-- rerunning the final hardware demonstration if it failed;
-- updating the burndown with honest final values;
-- submitting before 20 December 2026.
+The buffer is reserved for correcting PDF layout, broken links, inconsistent
+report wording or repository defects. It is not used to introduce new
+mandatory scope.
 
 ## Capacity and Dependencies
 
-Each student has a nominal capacity of 30 focused hours across the
-delivery period. Hardware-dependent tasks must be scheduled when the
-shared robot is available.
+The delivery is completed independently by WuLei. Work estimates are effort
+estimates, not measured timesheets. Critical dependencies are:
 
-Critical dependencies are:
-
-1. The robot and K210 module are available.
-2. The face-recognition model is loaded on the K210 TF card.
-3. The micro:bit program can access P1/P2 without pin conflicts.
-4. Three consenting people are available for enrolment.
-5. GitHub access remains configured.
-6. Report templates and cover requirements remain unchanged.
+1. The Tiny:bit Pro robot, micro:bit and K210 camera are operational.
+2. The K210 TF card keeps the supplied KPU models and shared Task 2/3
+   program.
+3. The micro:bit uses P1/P2 for K210 UART and briefly switches the shared
+   UART to USB for terminal events.
+4. Two consenting participants are available for a two-slot live run.
+5. GitHub and Bilibili links remain public.
+6. Required report templates and public CV hosting are available.
 
 ## Burndown Update Rules
 
 - The total scope is the sum of story points in the Product Backlog.
-- Completed points are recognised only when the Definition of Done is
-  met.
-- Remaining points use the formula:
+- A story contributes zero remaining points only when it is Done.
+- For other items, remaining points equal:
 
 ```text
-story points × (1 − progress) for items that are not Done
+story points × (1 − progress)
 ```
 
-- A blocked task remains in the remaining total.
-- Add the actual remaining value at the end of each working day.
-- Leave future actual values blank rather than entering zero.
-- Record scope changes beside the sprint review and update the Product
-  Backlog before changing the burndown baseline.
+- The weighted completed value equals total points minus remaining points.
+- A blocked item stays in the remaining total.
+- Add an actual value only when the day's status is known; leave unknown
+  days blank.
+- Record any scope change beside the review before changing the baseline.
 
 ## Impediment Log
 
 | Date opened | Impediment | Owner | Resolution | Date closed |
 | --- | --- | --- | --- | --- |
-| 3 Dec 2026 | Hardware is not currently available | Scrum Master | Complete software and Agile work first | Open |
-| 3 Dec 2026 | GitHub direct connection failed | Developer | Configure Git to use the local proxy | 3 Dec 2026 |
-| 3 Dec 2026 | GitHub authentication failed | Developer | Re-authenticate with GitHub device login | 3 Dec 2026 |
+| 3 Dec 2026 | Hardware was not yet available for integration | WuLei | Completed and tested desktop logic first | 14 Dec 2026 |
+| 3 Dec 2026 | GitHub direct connection failed | WuLei | Configured Git to use the local proxy | 3 Dec 2026 |
+| 3 Dec 2026 | GitHub authentication failed | WuLei | Re-authenticated with GitHub device login | 3 Dec 2026 |
+| 14 Dec 2026 | K210 UART and USB console share one hardware UART | WuLei | Added explicit short console routing and reconnect logic | 14 Dec 2026 |
+| 15 Dec 2026 | Supplied K210 frame includes a trailing comma | WuLei | Accepted the optional comma explicitly and covered it with tests | 15 Dec 2026 |
+| 15 Dec 2026 | Online CV and wider portfolio are not yet public | WuLei | Keep US-17 In Progress and publish separate CV/portfolio pages | Open |
 
-## Sprint Review Record
+## Final Review Summary
 
-Complete these fields at the end of the sprint:
+| Sprint | Planned points | Fully accepted points | Weighted progress at 15 Dec | Outcome |
+| --- | ---: | ---: | --- | --- |
+| Sprint 1 | 27 | 27 | 27.0 | Goal met |
+| Sprint 2 | 33 | 33 | 33.0 | Goal met |
+| Sprint 3 | 45 | 13 | 33.7 earned / 11.3 remaining | In progress |
+| **Project** | **105** | **73 fully accepted** | **93.7 weighted completed** | **Reports and release checks remain** |
 
-| Sprint | Planned points | Completed points | Accepted stories | Main evidence | Review outcome |
-| --- | ---: | ---: | --- | --- | --- |
-| Sprint 1 | 27 |  |  |  |  |
-| Sprint 2 | 33 |  |  |  |  |
-| Sprint 3 | 45 |  |  |  |  |
-
-## Retrospective Record
-
-At each retrospective, record:
-
-- one practice that helped delivery;
-- one problem that slowed delivery;
-- one concrete change for the next sprint.
-
+The Sprint 3 figures are not final until the reports are exported and the
+release checklist is complete.
