@@ -17,7 +17,7 @@ Project 5 Tiny:bit Pro tasks.
 | Shared supplied K210 firmware and Task 3 PC check | [`third_party/courseware/`](third_party/courseware/) |
 | Task notes and attribution | [`tasks/README.md`](tasks/README.md) |
 | Git evidence screenshots | [`docs/evidence/git-history/`](docs/evidence/git-history/) |
-| Technical Report, analysis and CDP drafts | [`reports/`](reports/) |
+| Final Technical Report, Socio-Technical Analysis and Career Development Plan (DOCX and PDF) | [`reports/`](reports/) |
 
 The enhanced Task 2 program is based on the behaviour observed during the
 hardware demonstration, but it is a new structured implementation. It uses

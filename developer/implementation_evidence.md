@@ -7,7 +7,7 @@
 | Project | Project Robot2: Using Agile with micro:bit Robot - Face Recognition |
 | Repository owner | WuLei (GitHub: ShawnLay44) |
 | Delivery mode | Single-student completion |
-| Evidence date | 15 December 2026 |
+| Evidence date | 16 December 2026 |
 | Implementation status | Tasks 1-3 implemented and demonstrated |
 | Automated tests | 24 passed |
 | Demonstration | <https://www.bilibili.com/video/BV1zYUKzREPN/> |
@@ -149,11 +149,10 @@ The final demonstration is available at:
 
 ## Remaining Release Work
 
-1. Export the final reports to PDF and inspect pagination and line wrapping.
-2. Publish the one-page online CV and replace the CDP link placeholder.
-3. Decide whether to publish a broader multi-project portfolio and add its
-   link to the CDP.
-4. Run the final link, English-text and clean-repository checks.
-5. Submit before 20 December 2026.
+1. Upload the final reports from `reports/` and retain the submission
+   confirmation before 20 December 2026.
+2. Keep the public CV, wider portfolio, project repository and Bilibili
+   video available during assessment.
+3. Mark US-20 Done after the external submission is recorded.
 
 Optional US-21 custom LED images remain outside the critical path.

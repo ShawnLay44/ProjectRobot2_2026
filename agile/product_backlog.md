@@ -10,7 +10,7 @@
 | Scrum Master | WuLei |
 | Development team | WuLei (single-student completion) |
 | Release target | 19 December 2026 |
-| Backlog status date | 15 December 2026 |
+| Backlog status date | 16 December 2026 |
 
 ## Product Vision
 
@@ -98,9 +98,9 @@ demonstration video.
 | US-12 | Quality | As a developer, I want automated and hardware test evidence so that the project claims are supported and repeatable. | Should | 5 | 2 | Done |
 | US-13 | Agile delivery | As the project owner, I want a maintained backlog, sprint plan and burndown chart so that the Agile process is visible. | Must | 5 | 1 | Done |
 | US-14 | Agile delivery | As the project owner, I want meaningful commits in the required role branches so that contribution evidence is available. | Must | 3 | 1 | Done |
-| US-15 | Technical documentation | As an assessor, I want a Technical Report containing the Agile process, implementation, source and Git evidence so that the project can be evaluated. | Must | 8 | 3 | In Progress |
-| US-16 | Socio-technical analysis | As an assessor, I want a Socio-Technical Analysis Report covering privacy, data protection, IP, stakeholders and design so that the social impact is clear. | Must | 8 | 3 | In Progress |
-| US-17 | Career development | As a student, I want a Career Development Plan linked to the IoT industry and public professional profiles so that my direction is evidenced. | Must | 8 | 3 | In Progress |
+| US-15 | Technical documentation | As an assessor, I want a Technical Report containing the Agile process, implementation, source and Git evidence so that the project can be evaluated. | Must | 8 | 3 | Done |
+| US-16 | Socio-technical analysis | As an assessor, I want a Socio-Technical Analysis Report covering privacy, data protection, IP, stakeholders and design so that the social impact is clear. | Must | 8 | 3 | Done |
+| US-17 | Career development | As a student, I want a Career Development Plan linked to the IoT industry and public professional profiles so that my direction is evidenced. | Must | 8 | 3 | Done |
 | US-18 | Presentation | As an assessor, I want a concise presentation that explains the design and demonstrates the running system. | Must | 5 | 3 | Done |
 | US-19 | Demonstration | As an assessor, I want a Bilibili video showing the project, robot, Tasks 1-3 and terminal output so that the project can be verified. | Must | 8 | 3 | Done |
 | US-20 | Release | As the project owner, I want all deliverables checked and submitted together so that the project is complete and consistent. | Must | 5 | 3 | In Progress |
@@ -316,13 +316,10 @@ An item is done when:
 
 ## Immediate Next Actions
 
-1. Insert the final Bilibili URL and Git-history evidence into the
-   Technical Report, then export and inspect the PDF.
-2. Align the Socio-Technical Analysis with the observed two-slot K210
-   firmware and the separate desktop HMAC prototype, then export the PDF.
-3. Publish the online CV and broader portfolio separately, add their public
-   links to the CDP and export the PDF.
-4. Complete the release checklist, verify all public links in a private
-   browser window and submit before 20 December 2026.
-5. Keep US-21 (optional custom LED images) unscheduled unless the required
-   documents and release checks are already complete.
+1. Upload the three final PDFs from `reports/` before 20 December 2026 and
+   retain the submission receipt.
+2. Confirm the project repository, Bilibili video, CV repository and wider
+   portfolio links open in a private browser window.
+3. Mark US-20 Done after submission confirms that the files were received.
+4. Keep US-21 (optional custom LED images) unscheduled; it is not required
+   for release.

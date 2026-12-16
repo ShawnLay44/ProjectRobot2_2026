@@ -7,7 +7,7 @@
 | Project | Project Robot2: Using Agile with micro:bit Robot - Face Recognition |
 | Repository owner | WuLei (GitHub: ShawnLay44) |
 | Planning date | 3 December 2026 |
-| Review status date | 15 December 2026 |
+| Review status date | 16 December 2026 |
 | Submission target | 19 December 2026 |
 | Course deadline | 20 December 2026 |
 | Delivery mode | Single-student completion |
@@ -160,7 +160,7 @@ live demonstration and did not change the story-point baseline.
 
 **Planned scope:** 45 story points
 
-**Status at review update:** In progress on 15 December 2026
+**Status at review update:** Reports complete; final submission pending on 16 December 2026
 
 ### Sprint Goal
 
@@ -169,36 +169,37 @@ reports, final presentation and checked GitHub release.
 
 ### Selected Stories
 
-| Story | Estimate | Status at 15 Dec | Progress | Remaining | Evidence or next action |
+| Story | Estimate | Status at 16 Dec | Progress | Remaining | Evidence or next action |
 | --- | ---: | --- | ---: | ---: | --- |
-| US-15 Technical Report | 8 | In Progress | 75% | 2.0 | Final report edit, Git evidence insertion and PDF export |
-| US-16 Socio-Technical Analysis Report | 8 | In Progress | 85% | 1.2 | Align implementation wording and export PDF |
-| US-17 Career Development Plan | 8 | In Progress | 80% | 1.6 | Publish online CV and replace remaining link placeholders |
+| US-15 Technical Report | 8 | Done | 100% | 0 | Final DOCX and 14-page PDF with refreshed table of contents |
+| US-16 Socio-Technical Analysis Report | 8 | Done | 100% | 0 | Expanded final DOCX and 10-page PDF, including 3,661 words of analysis |
+| US-17 Career Development Plan | 8 | Done | 100% | 0 | Final 10-page PDF; public CV and nine portfolio links verified |
 | US-18 Presentation | 5 | Done | 100% | 0 | Opening and technical decks delivered in repository |
 | US-19 Demonstration video | 8 | Done | 100% | 0 | Public Bilibili URL recorded |
-| US-20 Release checklist | 5 | In Progress | 30% | 3.5 | Final PDF, link and clean-repository checks |
+| US-20 Release checklist | 5 | In Progress | 80% | 1.0 | Final submission upload and sign-off remain |
 | US-21 Optional custom images | 3 | To Do | 0% | 3.0 | Optional; not on the critical path |
-| **Total** | **45** | **13 fully accepted** |  | **11.3** |  |
+| **Total** | **45** | **37 fully accepted** |  | **4.0** |  |
 
 ### Sprint 3 Review in Progress
 
-Thirteen points are fully accepted: the presentations are complete and the
-video is available at:
+Thirty-seven points are fully accepted. The three reports are complete,
+the presentations are finished and the video is available at:
 
 <https://www.bilibili.com/video/BV1zYUKzREPN/>
 
-The burndown gives partial credit only where work exists: US-15, US-16,
-US-17 and US-20 remain In Progress because their final documents, links or
-release checks are not complete. US-21 remains optional and unfinished.
-The 15 December weighted result is therefore:
+The public CV is available at <https://github.com/ShawnLay44/WuLei_CV>, and
+the wider portfolio profile is <https://github.com/ShawnLay44>. US-20 is
+80% complete because the final document checks have been performed but the
+submission itself must still be uploaded and signed off. US-21 remains
+optional and unfinished. The 16 December weighted result is therefore:
 
-- fully accepted backlog points: 73 of 105 across the whole project;
-- weighted completed points: 93.7 of 105 (89.2%);
-- weighted remaining points: 11.3;
-- status counts: 17 Done, 4 In Progress, 1 To Do, 0 Blocked.
+- fully accepted backlog points: 97 of 105 across the whole project;
+- weighted completed points: 101.0 of 105 (96.2%);
+- weighted remaining points: 4.0;
+- status counts: 20 Done, 1 In Progress, 1 To Do, 0 Blocked.
 
-The Sprint 3 review is closed only after the final reports are exported, the
-remaining links are resolved and the release checklist is signed off.
+The Sprint 3 review is closed after the final submission is uploaded and
+US-20 is marked Done.
 
 ### Sprint 3 Retrospective
 
@@ -230,7 +231,7 @@ estimates, not measured timesheets. Critical dependencies are:
    UART to USB for terminal events.
 4. Two consenting participants are available for a two-slot live run.
 5. GitHub and Bilibili links remain public.
-6. Required report templates and public CV hosting are available.
+6. Public CV and portfolio links remain accessible.
 
 ## Burndown Update Rules
 
@@ -257,16 +258,16 @@ story points × (1 − progress)
 | 3 Dec 2026 | GitHub authentication failed | WuLei | Re-authenticated with GitHub device login | 3 Dec 2026 |
 | 14 Dec 2026 | K210 UART and USB console share one hardware UART | WuLei | Added explicit short console routing and reconnect logic | 14 Dec 2026 |
 | 15 Dec 2026 | Supplied K210 frame includes a trailing comma | WuLei | Accepted the optional comma explicitly and covered it with tests | 15 Dec 2026 |
-| 15 Dec 2026 | Online CV and wider portfolio are not yet public | WuLei | Keep US-17 In Progress and publish separate CV/portfolio pages | Open |
+| 15 Dec 2026 | Online CV and wider portfolio were not yet public | WuLei | Published CV and portfolio in the WuLei_CV repository and GitHub profile | 16 Dec 2026 |
 
 ## Final Review Summary
 
-| Sprint | Planned points | Fully accepted points | Weighted progress at 15 Dec | Outcome |
+| Sprint | Planned points | Fully accepted points | Weighted progress at 16 Dec | Outcome |
 | --- | ---: | ---: | --- | --- |
 | Sprint 1 | 27 | 27 | 27.0 | Goal met |
 | Sprint 2 | 33 | 33 | 33.0 | Goal met |
-| Sprint 3 | 45 | 13 | 33.7 earned / 11.3 remaining | In progress |
-| **Project** | **105** | **73 fully accepted** | **93.7 weighted completed** | **Reports and release checks remain** |
+| Sprint 3 | 45 | 37 | 41.0 earned / 4.0 remaining | Reports complete; final upload pending |
+| **Project** | **105** | **97 fully accepted** | **101.0 weighted completed** | **Final submission sign-off only** |
 
-The Sprint 3 figures are not final until the reports are exported and the
-release checklist is complete.
+These figures are current to 16 December 2026. Completing the final upload
+and checking US-20 closes the project.

@@ -1,6 +1,6 @@
 # Project Requirement Traceability
 
-Status date: 15 December 2026
+Status date: 16 December 2026
 
 Delivery mode: single-student completion by WuLei
 
@@ -14,15 +14,16 @@ Delivery mode: single-student completion by WuLei
 | Task 2 code matches demonstrated behaviour | Explicit `{0: "1", 1: "2"}` map; all other results produce `?`; ten Task 2 parser and framing tests | Complete | None |
 | Task 3 SHA-256 demonstration | `third_party/courseware/k210/main.py`; K210 feature hashing; recorded demonstration | Complete | None |
 | Original desktop keyed-hash prototype | `microbit/`, `host/`, `tests/`; 14 prototype tests | Complete in software | Keep described separately from K210 SHA-256 |
-| Agile planning and tracking | `agile/product_backlog.md`, `sprint_plan.md`, `burndown_chart.xlsx` | Current to 15 Dec | None |
+| Agile planning and tracking | `agile/product_backlog.md`, `sprint_plan.md`, `burndown_chart.xlsx` | Current to 16 Dec | None |
 | Single-author Git evidence | `docs/evidence/git-history/`; four GitHub captures embedded in Technical Report | Complete | None |
 | Presentation | `reports/Project_Robot2_Opening.pptx` and `Project_Robot2_Presentation.pptx` | Complete | Decide final deck packaging if required |
 | Demonstration video | <https://www.bilibili.com/video/BV1zYUKzREPN/> | Uploaded | URL already inserted in Technical Report |
-| Technical Report | `reports/Technical_Report_Draft.docx` with URL, revised status, test count and Git figures | Updated draft | Export final PDF and inspect layout |
-| Socio-Technical Analysis | `reports/Socio-Technical_Analysis_Draft.docx` aligned with two-slot Task 2 and separate hashing flows | Updated draft | Export final PDF and inspect layout |
-| Career Development Plan | `reports/CDP_Report_Draft.docx` with personal goals, Arm analysis and separate CV plan | In progress | Publish CV/portfolio and replace placeholders; export PDF |
-| English submission content | English task code, Agile records and reports; internal Chinese recording guide separated | In progress | Confirm final PDFs/slides/video before submission |
-| Final release | Checklist and repository updates in progress | In progress | Verify links, PDFs, repository clean state and submit by 20 Dec |
+| Technical Report | `reports/Technical_Report.docx` and `.pdf`; 14 pages with refreshed table of contents, URLs, test evidence and four Git figures | Complete | None |
+| Socio-Technical Analysis | `reports/Socio-Technical_Analysis_Report.docx` and `.pdf`; 10 pages, 3,661 words, expanded privacy, data protection, IP and ethics analysis | Complete | None |
+| Career Development Plan | `reports/Career_Development_Plan.docx` and `.pdf`; 10 pages, approximately 4,000 words, Arm analysis, business plan, CV and portfolio links | Complete | None |
+| Online CV and portfolio | <https://github.com/ShawnLay44/WuLei_CV> and <https://github.com/ShawnLay44> | Published | Keep available during assessment |
+| English submission content | English task code, Agile records, final reports and slides; internal Chinese recording guide kept outside `reports/` | Complete | None |
+| Final release | Reports, CV, portfolio, video, tests and repository evidence complete | In progress | Upload the final PDFs and retain the submission confirmation by 20 Dec |
 
 ## Automated Verification
 
@@ -56,12 +57,17 @@ for the enhanced Task 2 implementation.
 
 ## Release Gate
 
-The implementation and demonstration are complete. Release should proceed
-only after:
+The implementation, demonstration, final reports and public professional
+profiles are complete. The following gates have been satisfied:
 
-- final report PDFs export and render clearly;
-- the one-page CV and any broader portfolio are published publicly;
-- the CDP placeholders are replaced with working links;
-- GitHub and Bilibili URLs are checked in a private browser session;
-- the repository is clean and the final commit is pushed to `main`;
-- the work is submitted before 20 December 2026.
+- final report PDFs were exported from the final DOCX files and checked for
+  page count, text completeness, links and placeholders;
+- the Technical Report is 14 pages, the Socio-Technical Analysis is 10 pages
+  and the Career Development Plan is 10 pages;
+- the public CV and portfolio links are present in the Career Development
+  Plan and the wider portfolio is published on GitHub;
+- GitHub and Bilibili URLs remain public;
+- the project repository is clean and synchronized with `main`.
+
+The only remaining action is the external submission upload and receipt,
+which must be completed before 20 December 2026.

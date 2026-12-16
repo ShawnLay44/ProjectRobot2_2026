@@ -1,5 +1,10 @@
 # Career Development Plan Preparation
 
+> **Status: Completed.** The final report is
+> `reports/Career_Development_Plan.docx` and
+> `reports/Career_Development_Plan.pdf` (10 pages). This file is retained
+> as the original planning input.
+
 ## Purpose
 
 The CDP template contains ten equally weighted assessment areas. The

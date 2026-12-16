@@ -1,87 +1,70 @@
 # Final Submission Checklist
 
-## Repository
+Status date: 16 December 2026
 
-- [ ] The remote repository opens without authentication.
-- [ ] `main`, `product-owner`, `scrum-master` and `developer` exist.
-- [ ] Final accepted work is merged into `main`.
-- [ ] Role branches remain present.
-- [ ] Git history shows the repository owner's meaningful commits.
-- [ ] Runtime secrets are absent from all commits.
-- [ ] No raw face images or unnecessary personal data are committed.
-- [ ] README commands work from a fresh clone.
+## Repository and Evidence
+
+- [x] Remote project repository opens without authentication.
+- [x] `main`, `product-owner`, `scrum-master` and `developer` branches exist.
+- [x] Final accepted work is on `main` and synchronized with `origin/main`.
+- [x] Task 1, final Task 2, supplied K210 code and Task 3 PC check are retained.
+- [x] Twenty-four automated tests pass.
+- [x] Recorded video demonstrates Tasks 1-3.
+- [x] Bilibili URL is public: <https://www.bilibili.com/video/BV1zYUKzREPN/>.
+- [x] Public CV: <https://github.com/ShawnLay44/WuLei_CV>.
+- [x] Public wider portfolio: <https://github.com/ShawnLay44>.
+- [x] Six Git evidence captures are retained in `docs/evidence/git-history/`.
+- [x] Runtime secrets and raw face images are absent from the repository.
+
+## Agile Delivery
+
+- [x] Product Backlog covers 105 story points and acceptance criteria.
+- [x] Sprint Plan records three sprints, reviews and retrospectives.
+- [x] Burndown workbook preserves historical actuals and adds 16 December.
+- [x] Current progress: 20 Done, 1 In Progress, 1 To Do, 0 Blocked.
+- [x] Weighted completion: 101.0 of 105 points (96.2%); 4.0 remain.
 
 ## Technical Report
 
-- [ ] Approved cover page is used.
-- [ ] Student name, IDs, email and date are complete.
-- [ ] GitHub URL opens.
-- [ ] Bilibili video URL opens.
-- [ ] Table of contents is updated and page numbers are visible.
-- [ ] Part 1 documents backlog, user stories, sprints and burndown.
-- [ ] Part 2 documents implementation and completed tasks.
-- [ ] Hardware photographs support the implementation description.
-- [ ] Completed source code is included or clearly linked.
-- [ ] Git command history for the repository owner is included.
-- [ ] Final document is exported as PDF.
+- [x] `reports/Technical_Report.docx` is the final editable report.
+- [x] `reports/Technical_Report.pdf` is the final 14-page PDF.
+- [x] Cover, student details, GitHub URL and Bilibili URL are complete.
+- [x] Table of contents and page numbers were refreshed during export.
+- [x] Part 1 documents Agile delivery, backlog, burndown and reviews.
+- [x] Part 2 documents implementation, protocol, mapping, hashing and tests.
+- [x] Six supplied Git captures are retained; four GitHub captures are shown.
+- [x] Final report contains no draft placeholders.
 
 ## Socio-Technical Analysis Report
 
-- [ ] Template headings are retained.
-- [ ] Project title and student details are complete.
-- [ ] Privacy and data protection are treated separately.
-- [ ] GDPR relevance is discussed.
-- [ ] Intellectual property and licences are discussed.
-- [ ] Stakeholders and risks include positive and negative impacts.
-- [ ] Functional and non-functional design is included.
-- [ ] Data collection, representation, storage, retention and deletion are
-      explained.
-- [ ] Professional conduct and ethics are covered.
-- [ ] Length is within 10-12 pages.
+- [x] `reports/Socio-Technical_Analysis_Report.docx` is the final source.
+- [x] `reports/Socio-Technical_Analysis_Report.pdf` is the final 10-page PDF.
+- [x] Required headings and student details are retained.
+- [x] Privacy, consent, bystanders, bias and human oversight are discussed.
+- [x] GDPR principles, biometric data and hashing limits are analysed.
+- [x] Intellectual property, attribution, stakeholders and risk are covered.
+- [x] Functional, non-functional and data-lifecycle design are included.
+- [x] Professional conduct, academic integrity and inclusive design are covered.
 
 ## Career Development Plan
 
-- [ ] Personal audit is complete.
-- [ ] Goals are specific and measurable.
-- [ ] Planning and execution measures are included.
-- [ ] Target company is relevant and evidenced.
-- [ ] Company values, products, IP and competitors are covered.
-- [ ] Employment suitability is reflected on.
-- [ ] Preliminary business plan includes market, staffing and funding.
-- [ ] Online CV and portfolio links work.
-- [ ] Length is within 8-10 pages.
+- [x] `reports/Career_Development_Plan.docx` is the final source.
+- [x] `reports/Career_Development_Plan.pdf` is the final 10-page PDF.
+- [x] Personal audit, SMART goals, planning and execution are complete.
+- [x] Arm company profile covers values, products, IP and competition.
+- [x] Suitability and a twelve-month development plan are included.
+- [x] Business concept, SWOT, validation and milestones are included.
+- [x] Public CV and broader portfolio URLs replace all placeholders.
 
-## Presentation
+## Presentation and Video
 
-- [ ] Slides explain the problem, design, implementation and tests.
-- [ ] Presentation does not read the Technical Report.
-- [ ] Hardware photographs and test evidence are current.
-- [ ] Git and burndown evidence are included.
-- [ ] Visible text is English except the approved school logo.
+- [x] Opening and technical presentation files are in `reports/`.
+- [x] Video introduces the project and shows Tasks 1-3.
+- [x] Video URL is inserted in the Technical Report.
 
-## Demonstration Video
+## Final External Step
 
-- [ ] Duration is approximately five minutes.
-- [ ] Project purpose is introduced.
-- [ ] Physical setup is shown clearly.
-- [ ] Face enrolment and recognition are demonstrated.
-- [ ] LED values 1, 2 and 3 are shown.
-- [ ] Python input and digest output are visible.
-- [ ] Unknown and invalid states are demonstrated.
-- [ ] Video is uploaded to Bilibili.
-- [ ] Public video link is added to the Technical Report.
-- [ ] Visible text is English except the approved school logo.
+- [ ] Upload the three final PDFs and retain the submission confirmation.
+- [ ] Mark US-20 Done after external submission.
 
-## Final Quality Checks
-
-- [ ] All required files use clear English filenames.
-- [ ] PDFs open without repair warnings.
-- [ ] No text is clipped or overlapping.
-- [ ] Tables fit within page margins.
-- [ ] Every page number is accurate.
-- [ ] All links are tested in a private browser window.
-- [ ] No Chinese text appears in documents, slides, screenshots, terminal
-      windows or video frames except the approved school logo.
-- [ ] A backup copy of the final submission is stored outside the Git
-      repository.
-
+The external upload is the only required action still open.
