@@ -11,13 +11,15 @@ Project 5 Tiny:bit Pro tasks.
 | --- | --- |
 | Final sprint plan, reviews and retrospectives | [`agile/sprint_plan.md`](agile/sprint_plan.md) |
 | Updated Product Backlog | [`agile/product_backlog.md`](agile/product_backlog.md) |
-| Editable burndown chart (15 December actual) | [`agile/burndown_chart.xlsx`](agile/burndown_chart.xlsx) |
+| Editable burndown chart (17 December actual) | [`agile/burndown_chart.xlsx`](agile/burndown_chart.xlsx) |
 | Task 1 LED program | [`tasks/task1_led_display.py`](tasks/task1_led_display.py) |
 | Enhanced Task 2 micro:bit program | [`tasks/task2_face_recognition.py`](tasks/task2_face_recognition.py) |
 | Shared supplied K210 firmware and Task 3 PC check | [`third_party/courseware/`](third_party/courseware/) |
 | Task notes and attribution | [`tasks/README.md`](tasks/README.md) |
 | Git evidence screenshots | [`docs/evidence/git-history/`](docs/evidence/git-history/) |
+| LED display photos for 1, 2 and 3 | [`docs/evidence/led-numbers/`](docs/evidence/led-numbers/) |
 | Final Technical Report, Socio-Technical Analysis and Career Development Plan (DOCX and PDF) | [`reports/`](reports/) |
+| Final merged presentation (PPTX and PDF) | [`reports/Project_Robot2_Final_Presentation.pptx`](reports/Project_Robot2_Final_Presentation.pptx) |
 
 The enhanced Task 2 program is based on the behaviour observed during the
 hardware demonstration, but it is a new structured implementation. It uses
@@ -31,11 +33,12 @@ under `third_party/courseware/` with attribution.
 The repository also retains the original software prototype for the
 Tiny:bit Pro face-recognition project.
 
-The project has three functional parts:
+The Project 5 demonstration has three functional parts:
 
 1. Display a number on the micro:bit LED matrix.
 2. Receive a face-recognition result from the K210 camera module.
-3. Produce a keyed SHA-256 digest for a recognised face record.
+3. Produce SHA-256 output from the extracted K210 face feature. The earlier
+   desktop prototype separately demonstrates keyed HMAC-SHA-256 records.
 
 The micro:bit program receives K210 packets over UART pins P1/P2 at
 115200 baud. The desktop tools can be tested without any hardware.

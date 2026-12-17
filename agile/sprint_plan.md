@@ -7,7 +7,7 @@
 | Project | Project Robot2: Using Agile with micro:bit Robot - Face Recognition |
 | Repository owner | WuLei (GitHub: ShawnLay44) |
 | Planning date | 3 December 2026 |
-| Review status date | 16 December 2026 |
+| Review status date | 17 December 2026 |
 | Submission target | 19 December 2026 |
 | Course deadline | 20 December 2026 |
 | Delivery mode | Single-student completion |
@@ -160,7 +160,7 @@ live demonstration and did not change the story-point baseline.
 
 **Planned scope:** 45 story points
 
-**Status at review update:** Reports complete; final submission pending on 16 December 2026
+**Status at review update:** Deliverables complete; final submission pending on 17 December 2026
 
 ### Sprint Goal
 
@@ -169,7 +169,7 @@ reports, final presentation and checked GitHub release.
 
 ### Selected Stories
 
-| Story | Estimate | Status at 16 Dec | Progress | Remaining | Evidence or next action |
+| Story | Estimate | Status at 17 Dec | Progress | Remaining | Evidence or next action |
 | --- | ---: | --- | ---: | ---: | --- |
 | US-15 Technical Report | 8 | Done | 100% | 0 | Final DOCX and 14-page PDF with refreshed table of contents |
 | US-16 Socio-Technical Analysis Report | 8 | Done | 100% | 0 | Expanded final DOCX and 10-page PDF, including 3,661 words of analysis |
@@ -177,26 +177,26 @@ reports, final presentation and checked GitHub release.
 | US-18 Presentation | 5 | Done | 100% | 0 | Opening and technical decks delivered in repository |
 | US-19 Demonstration video | 8 | Done | 100% | 0 | Public Bilibili URL recorded |
 | US-20 Release checklist | 5 | In Progress | 80% | 1.0 | Final submission upload and sign-off remain |
-| US-21 Optional custom images | 3 | To Do | 0% | 3.0 | Optional; not on the critical path |
-| **Total** | **45** | **37 fully accepted** |  | **4.0** |  |
+| US-21 LED evidence photos for 1, 2 and 3 | 3 | Done | 100% | 0 | Three verified photos stored in `docs/evidence/led-numbers/` and used in the final deck |
+| **Total** | **45** | **40 fully accepted** |  | **1.0** |  |
 
 ### Sprint 3 Review in Progress
 
-Thirty-seven points are fully accepted. The three reports are complete,
-the presentations are finished and the video is available at:
+Forty points are fully accepted. The three reports are complete, the final
+merged presentation is finished and the video is available at:
 
 <https://www.bilibili.com/video/BV1zYUKzREPN/>
 
 The public CV is available at <https://github.com/ShawnLay44/WuLei_CV>, and
 the wider portfolio profile is <https://github.com/ShawnLay44>. US-20 is
-80% complete because the final document checks have been performed but the
-submission itself must still be uploaded and signed off. US-21 remains
-optional and unfinished. The 16 December weighted result is therefore:
+80% complete because all deliverables have been checked and packaged but the
+submission itself must still be handed to the class representative. The
+17 December weighted result is therefore:
 
-- fully accepted backlog points: 97 of 105 across the whole project;
-- weighted completed points: 101.0 of 105 (96.2%);
-- weighted remaining points: 4.0;
-- status counts: 20 Done, 1 In Progress, 1 To Do, 0 Blocked.
+- fully accepted backlog points: 100 of 105 across the whole project;
+- weighted completed points: 104.0 of 105 (99.0%);
+- weighted remaining points: 1.0;
+- status counts: 21 Done, 1 In Progress, 0 To Do, 0 Blocked.
 
 The Sprint 3 review is closed after the final submission is uploaded and
 US-20 is marked Done.
@@ -266,8 +266,8 @@ story points × (1 − progress)
 | --- | ---: | ---: | --- | --- |
 | Sprint 1 | 27 | 27 | 27.0 | Goal met |
 | Sprint 2 | 33 | 33 | 33.0 | Goal met |
-| Sprint 3 | 45 | 37 | 41.0 earned / 4.0 remaining | Reports complete; final upload pending |
-| **Project** | **105** | **97 fully accepted** | **101.0 weighted completed** | **Final submission sign-off only** |
+| Sprint 3 | 45 | 40 | 44.0 earned / 1.0 remaining | Deliverables complete; final handoff pending |
+| **Project** | **105** | **100 fully accepted** | **104.0 weighted completed** | **Final submission sign-off only** |
 
-These figures are current to 16 December 2026. Completing the final upload
+These figures are current to 17 December 2026. Completing the final handoff
 and checking US-20 closes the project.

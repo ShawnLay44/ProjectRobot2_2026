@@ -1,6 +1,6 @@
 # Project Requirement Traceability
 
-Status date: 16 December 2026
+Status date: 17 December 2026
 
 Delivery mode: single-student completion by WuLei
 
@@ -14,16 +14,17 @@ Delivery mode: single-student completion by WuLei
 | Task 2 code matches demonstrated behaviour | Explicit `{0: "1", 1: "2"}` map; all other results produce `?`; ten Task 2 parser and framing tests | Complete | None |
 | Task 3 SHA-256 demonstration | `third_party/courseware/k210/main.py`; K210 feature hashing; recorded demonstration | Complete | None |
 | Original desktop keyed-hash prototype | `microbit/`, `host/`, `tests/`; 14 prototype tests | Complete in software | Keep described separately from K210 SHA-256 |
-| Agile planning and tracking | `agile/product_backlog.md`, `sprint_plan.md`, `burndown_chart.xlsx` | Current to 16 Dec | None |
+| Agile planning and tracking | `agile/product_backlog.md`, `sprint_plan.md`, `burndown_chart.xlsx` | Current to 17 Dec | None |
 | Single-author Git evidence | `docs/evidence/git-history/`; four GitHub captures embedded in Technical Report | Complete | None |
-| Presentation | `reports/Project_Robot2_Opening.pptx` and `Project_Robot2_Presentation.pptx` | Complete | Decide final deck packaging if required |
+| Final presentation | `reports/Project_Robot2_Final_Presentation.pptx` and `.pdf`; 11 pages, speaker notes and three LED photos | Complete | None |
+| LED display evidence | `docs/evidence/led-numbers/led_1.jpg`, `led_2.jpg` and `led_3.jpg` | Complete | None |
 | Demonstration video | <https://www.bilibili.com/video/BV1zYUKzREPN/> | Uploaded | URL already inserted in Technical Report |
 | Technical Report | `reports/Technical_Report.docx` and `.pdf`; 14 pages with refreshed table of contents, URLs, test evidence and four Git figures | Complete | None |
 | Socio-Technical Analysis | `reports/Socio-Technical_Analysis_Report.docx` and `.pdf`; 10 pages, 3,661 words, expanded privacy, data protection, IP and ethics analysis | Complete | None |
 | Career Development Plan | `reports/Career_Development_Plan.docx` and `.pdf`; 10 pages, approximately 4,000 words, Arm analysis, business plan, CV and portfolio links | Complete | None |
 | Online CV and portfolio | <https://github.com/ShawnLay44/WuLei_CV> and <https://github.com/ShawnLay44> | Published | Keep available during assessment |
 | English submission content | English task code, Agile records, final reports and slides; internal Chinese recording guide kept outside `reports/` | Complete | None |
-| Final release | Reports, CV, portfolio, video, tests and repository evidence complete | In progress | Upload the final PDFs and retain the submission confirmation by 20 Dec |
+| Final release | Reports, final deck, LED evidence, CV, portfolio, video, tests and repository evidence complete | In progress | Hand the final package to the class representative by 20 Dec |
 
 ## Automated Verification
 
@@ -57,17 +58,20 @@ for the enhanced Task 2 implementation.
 
 ## Release Gate
 
-The implementation, demonstration, final reports and public professional
-profiles are complete. The following gates have been satisfied:
+The implementation, demonstration, final reports, final presentation and
+public professional profiles are complete. The following gates have been
+satisfied:
 
 - final report PDFs were exported from the final DOCX files and checked for
   page count, text completeness, links and placeholders;
 - the Technical Report is 14 pages, the Socio-Technical Analysis is 10 pages
   and the Career Development Plan is 10 pages;
+- the merged presentation has 11 slides, includes speaker notes and three
+  verified LED photos, and contains no draft placeholders;
 - the public CV and portfolio links are present in the Career Development
   Plan and the wider portfolio is published on GitHub;
 - GitHub and Bilibili URLs remain public;
 - the project repository is clean and synchronized with `main`.
 
-The only remaining action is the external submission upload and receipt,
+The only remaining action is the external package handoff and confirmation,
 which must be completed before 20 December 2026.

@@ -10,7 +10,7 @@
 | Scrum Master | WuLei |
 | Development team | WuLei (single-student completion) |
 | Release target | 19 December 2026 |
-| Backlog status date | 16 December 2026 |
+| Backlog status date | 17 December 2026 |
 
 ## Product Vision
 
@@ -104,7 +104,7 @@ demonstration video.
 | US-18 | Presentation | As an assessor, I want a concise presentation that explains the design and demonstrates the running system. | Must | 5 | 3 | Done |
 | US-19 | Demonstration | As an assessor, I want a Bilibili video showing the project, robot, Tasks 1-3 and terminal output so that the project can be verified. | Must | 8 | 3 | Done |
 | US-20 | Release | As the project owner, I want all deliverables checked and submitted together so that the project is complete and consistent. | Must | 5 | 3 | In Progress |
-| US-21 | Quality | As a user, I want custom number images instead of basic text if time permits so that the LED display is more distinctive. | Could | 3 | 3 | To Do |
+| US-21 | Quality | As a user, I want visual evidence of LED outputs 1, 2 and 3 so that the physical display is documented clearly. | Could | 3 | 3 | Done |
 | US-22 | Data protection | As a privacy-conscious user, I want a documented limitation of hashing a small face ID or feature so that the report does not overstate anonymisation. | Should | 2 | 1 | Done |
 
 ## Acceptance Criteria
@@ -265,11 +265,13 @@ demonstration video.
   except the approved school logo.
 - The repository is clean and all required branches are present remotely.
 
-### US-21: Create custom number images
+### US-21: Document LED outputs with photos
 
-- Three distinctive 5-by-5 micro:bit images represent numbers 1, 2 and 3.
-- Each image is readable at normal viewing distance.
-- The custom images do not break face mapping or unknown states.
+- Three photos show the LED outputs for numbers 1, 2 and 3.
+- Each photo is mapped to its verified digit and retained with an English
+  filename.
+- The evidence is included in the final presentation and package without
+  changing the face mapping or unknown state behaviour.
 
 ### US-22: Document hashing limitations
 
@@ -316,10 +318,8 @@ An item is done when:
 
 ## Immediate Next Actions
 
-1. Upload the three final PDFs from `reports/` before 20 December 2026 and
-   retain the submission receipt.
+1. Package the final PDFs, merged presentation, LED evidence and links for
+   handoff to the class representative before 20 December 2026.
 2. Confirm the project repository, Bilibili video, CV repository and wider
    portfolio links open in a private browser window.
-3. Mark US-20 Done after submission confirms that the files were received.
-4. Keep US-21 (optional custom LED images) unscheduled; it is not required
-   for release.
+3. Mark US-20 Done after the class representative confirms receipt.

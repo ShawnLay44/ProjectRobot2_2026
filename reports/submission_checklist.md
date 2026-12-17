@@ -1,6 +1,6 @@
 # Final Submission Checklist
 
-Status date: 16 December 2026
+Status date: 17 December 2026
 
 ## Repository and Evidence
 
@@ -14,6 +14,8 @@ Status date: 16 December 2026
 - [x] Public CV: <https://github.com/ShawnLay44/WuLei_CV>.
 - [x] Public wider portfolio: <https://github.com/ShawnLay44>.
 - [x] Six Git evidence captures are retained in `docs/evidence/git-history/`.
+- [x] Three verified LED photos are retained as `led_1.jpg`, `led_2.jpg`
+      and `led_3.jpg`.
 - [x] Runtime secrets and raw face images are absent from the repository.
 
 ## Agile Delivery
@@ -21,8 +23,8 @@ Status date: 16 December 2026
 - [x] Product Backlog covers 105 story points and acceptance criteria.
 - [x] Sprint Plan records three sprints, reviews and retrospectives.
 - [x] Burndown workbook preserves historical actuals and adds 16 December.
-- [x] Current progress: 20 Done, 1 In Progress, 1 To Do, 0 Blocked.
-- [x] Weighted completion: 101.0 of 105 points (96.2%); 4.0 remain.
+- [x] Current progress: 21 Done, 1 In Progress, 0 To Do, 0 Blocked.
+- [x] Weighted completion: 104.0 of 105 points (99.0%); 1.0 remains.
 
 ## Technical Report
 
@@ -58,13 +60,16 @@ Status date: 16 December 2026
 
 ## Presentation and Video
 
-- [x] Opening and technical presentation files are in `reports/`.
+- [x] Final merged deck: `reports/Project_Robot2_Final_Presentation.pptx`.
+- [x] Presentation PDF preview: `reports/Project_Robot2_Final_Presentation.pdf`.
+- [x] Final deck has 11 slides, speaker notes and the three LED photos.
+- [x] Earlier draft decks are separated under `docs/internal/presentations/`.
 - [x] Video introduces the project and shows Tasks 1-3.
 - [x] Video URL is inserted in the Technical Report.
 
 ## Final External Step
 
-- [ ] Upload the three final PDFs and retain the submission confirmation.
-- [ ] Mark US-20 Done after external submission.
+- [ ] Hand the final package to the class representative.
+- [ ] Mark US-20 Done after the class representative confirms receipt.
 
-The external upload is the only required action still open.
+The external package handoff is the only required action still open.
