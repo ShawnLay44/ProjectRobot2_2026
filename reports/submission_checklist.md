@@ -16,6 +16,11 @@ Status date: 17 December 2026
 - [x] Six Git evidence captures are retained in `docs/evidence/git-history/`.
 - [x] Three verified LED photos are retained as `led_1.jpg`, `led_2.jpg`
       and `led_3.jpg`.
+- [x] Six hardware and K210 overview photos and the two face-recognition
+      result photos are retained and reproduced in Technical Report Appendix C.
+- [x] The final burndown chart is rendered in Technical Report Appendix D.
+- [x] Completed final task source is reproduced in Technical Report Appendix E.
+- [x] PowerShell `git branch` and `git shortlog` evidence appears in Figure B5.
 - [x] Runtime secrets and raw face images are absent from the repository.
 
 ## Agile Delivery
@@ -29,13 +34,15 @@ Status date: 17 December 2026
 ## Technical Report
 
 - [x] `reports/Technical_Report.docx` is the final editable report.
-- [x] `reports/Technical_Report.pdf` is the final 14-page PDF.
+- [x] `reports/Technical_Report.pdf` is the final PDF with refreshed contents.
 - [x] Cover, student details, GitHub URL and Bilibili URL are complete.
 - [x] Table of contents and page numbers were refreshed during export.
 - [x] Part 1 documents Agile delivery, backlog, burndown and reviews.
 - [x] Part 2 documents implementation, protocol, mapping, hashing and tests.
 - [x] Six supplied Git captures are retained; four GitHub captures are shown.
 - [x] Final report contains no draft placeholders.
+- [x] Report includes 14 pages of analysis plus evidence, photo, burndown and
+      source-code appendices for a final total of 45 pages.
 
 ## Socio-Technical Analysis Report
 

@@ -18,6 +18,9 @@ Delivery mode: single-student completion by WuLei
 | Single-author Git evidence | `docs/evidence/git-history/`; four GitHub captures embedded in Technical Report | Complete | None |
 | Final presentation | `reports/Project_Robot2_Final_Presentation.pptx` and `.pdf`; 11 pages, speaker notes and three LED photos | Complete | None |
 | LED display evidence | `docs/evidence/led-numbers/led_1.jpg`, `led_2.jpg` and `led_3.jpg` | Complete | None |
+| Hardware and face-recognition evidence | Six hardware/K210 overview photos and registered/unregistered result photos under `docs/evidence/`; included in Technical Report Appendix C | Complete | None |
+| Burndown evidence | Editable workbook plus rendered chart in Technical Report Appendix D | Complete | None |
+| Completed task source listing | Final Task 1, enhanced Task 2, shared K210 and Task 3 PC source reproduced in Technical Report Appendix E | Complete | None |
 | Demonstration video | <https://www.bilibili.com/video/BV1zYUKzREPN/> | Uploaded | URL already inserted in Technical Report |
 | Technical Report | `reports/Technical_Report.docx` and `.pdf`; 14 pages with refreshed table of contents, URLs, test evidence and four Git figures | Complete | None |
 | Socio-Technical Analysis | `reports/Socio-Technical_Analysis_Report.docx` and `.pdf`; 10 pages, 3,661 words, expanded privacy, data protection, IP and ethics analysis | Complete | None |
@@ -64,8 +67,10 @@ satisfied:
 
 - final report PDFs were exported from the final DOCX files and checked for
   page count, text completeness, links and placeholders;
-- the Technical Report is 14 pages, the Socio-Technical Analysis is 10 pages
-  and the Career Development Plan is 10 pages;
+- the Technical Report is 45 pages including hardware photos, recognition
+  results, PowerShell Git evidence, burndown chart and complete task source;
+  the Socio-Technical Analysis is 10 pages and the Career Development Plan
+  is 10 pages;
 - the merged presentation has 11 slides, includes speaker notes and three
   verified LED photos, and contains no draft placeholders;
 - the public CV and portfolio links are present in the Career Development

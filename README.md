@@ -18,6 +18,9 @@ Project 5 Tiny:bit Pro tasks.
 | Task notes and attribution | [`tasks/README.md`](tasks/README.md) |
 | Git evidence screenshots | [`docs/evidence/git-history/`](docs/evidence/git-history/) |
 | LED display photos for 1, 2 and 3 | [`docs/evidence/led-numbers/`](docs/evidence/led-numbers/) |
+| Hardware and K210 overview photos | [`docs/evidence/hardware/`](docs/evidence/hardware/) |
+| Registered and unregistered face results | [`docs/evidence/face-recognition/`](docs/evidence/face-recognition/) |
+| Rendered burndown chart | [`docs/evidence/agile/burndown_chart.png`](docs/evidence/agile/burndown_chart.png) |
 | Final Technical Report, Socio-Technical Analysis and Career Development Plan (DOCX and PDF) | [`reports/`](reports/) |
 | Final merged presentation (PPTX and PDF) | [`reports/Project_Robot2_Final_Presentation.pptx`](reports/Project_Robot2_Final_Presentation.pptx) |
 
