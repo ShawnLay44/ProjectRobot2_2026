@@ -138,7 +138,7 @@ OK
 | Task 1 LED sequence | Demonstrated | Recorded Project 5 video |
 | Task 2 registered faces show 1 and 2 | Demonstrated | Recorded Project 5 video and supplied firmware limits |
 | Task 2 unregistered face shows `?` | Demonstrated and tested | Recorded video and automated tests |
-| Task 3 SHA-256 output | Demonstrated | Recorded Project 5 video |
+| Task 3 SHA-256 output | Demonstrated on the K210 camera module screen | Recorded Project 5 video; full digest is also available on the K210 console |
 | Single-author Git history | Captured | Six screenshots under `docs/evidence/git-history/` |
 | Carrier-board version close-up | Not separately stored | Use the recorded demonstration as primary evidence |
 | Power-cycle board-version test record | Not separately documented | Avoid claiming a separate controlled test |

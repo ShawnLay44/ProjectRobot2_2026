@@ -12,7 +12,7 @@ Delivery mode: single-student completion by WuLei
 | Task 2 registered faces show numbers | `tasks/task2_face_recognition.py`; slots 0 and 1 map to 1 and 2; recorded demonstration | Complete | None |
 | Task 2 unregistered face shows `?` | Enhanced parser and ten Task 2 tests; recorded demonstration | Complete | None |
 | Task 2 code matches demonstrated behaviour | Explicit `{0: "1", 1: "2"}` map; all other results produce `?`; ten Task 2 parser and framing tests | Complete | None |
-| Task 3 SHA-256 demonstration | `third_party/courseware/k210/main.py`; K210 feature hashing; recorded demonstration | Complete | None |
+| Task 3 SHA-256 demonstration | `third_party/courseware/k210/main.py`; K210 feature hashing; result displayed directly on the camera module screen and recorded | Complete | None |
 | Original desktop keyed-hash prototype | `microbit/`, `host/`, `tests/`; 14 prototype tests | Complete in software | Keep described separately from K210 SHA-256 |
 | Agile planning and tracking | `agile/product_backlog.md`, `sprint_plan.md`, `burndown_chart.xlsx` | Current to 17 Dec | None |
 | Single-author Git evidence | `docs/evidence/git-history/`; four GitHub captures embedded in Technical Report | Complete | None |

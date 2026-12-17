@@ -43,6 +43,8 @@ Status date: 17 December 2026
 - [x] Final report contains no draft placeholders.
 - [x] Report includes 14 pages of analysis plus evidence, photo, burndown and
       source-code appendices for a final total of 45 pages.
+- [x] Report and final deck state explicitly that Task 3 output appears on the
+      K210 camera module screen and does not require a PC terminal.
 
 ## Socio-Technical Analysis Report
 
